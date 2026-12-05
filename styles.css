@@ -2147,3 +2147,1613 @@ button {
     font-size: 16px;
   }
 }
+
+
+/* ==========================================================================
+   PREMIUM POLISH: SCROLL PROGRESS, BUTTON SHEEN, HERO TIMER & MICRO-DETAILS
+   ========================================================================== */
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2.5px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--crimson-600) 0%, #ef233c 70%, #ff6b72 100%);
+  box-shadow: 0 0 10px rgba(207, 23, 33, 0.65);
+  pointer-events: none;
+  z-index: 960;
+  transition: width 0.08s linear;
+}
+
+.site-header {
+  transition: background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.site-header.is-scrolled {
+  background: rgba(5, 16, 36, 0.985);
+  box-shadow: 0 12px 36px rgba(3, 10, 24, 0.44);
+}
+
+/* Specular light sheen sweep on crimson primary buttons */
+.btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn--crimson::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 75%;
+  height: 100%;
+  background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.26) 50%, transparent 100%);
+  transform: skewX(-20deg);
+  transition: left 0.65s var(--ease-out-expo);
+  pointer-events: none;
+}
+
+.btn--crimson:hover::after {
+  left: 145%;
+}
+
+.btn:focus-visible,
+.nav-tab:focus-visible,
+.objective-card:focus-visible,
+.paper-card:focus-visible,
+.quick-tile:focus-visible {
+  outline: 2.5px solid var(--crimson-500);
+  outline-offset: 2px;
+}
+
+/* Hero slide copy entrance & animated 6s progress bar in active thumbnail */
+.hero-copy.is-transitioning .hero-slide-tag {
+  animation: heroTagIn 0.55s var(--ease-out-expo) both;
+}
+
+.hero-copy.is-transitioning .hero-headline {
+  animation: heroTitleIn 0.65s 0.06s var(--ease-out-expo) both;
+}
+
+.hero-copy.is-transitioning .hero-ctas {
+  animation: heroTitleIn 0.65s 0.14s var(--ease-out-expo) both;
+}
+
+@keyframes heroTagIn {
+  from { opacity: 0; transform: translateY(10px) rotate(-2deg); }
+  to { opacity: 1; transform: translateY(0) rotate(-1deg); }
+}
+
+@keyframes heroTitleIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.gallery-thumb {
+  position: relative;
+}
+
+.gallery-thumb__bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2.5px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--crimson-600), #ff5a62);
+  pointer-events: none;
+}
+
+.gallery-thumb.is-active .gallery-thumb__bar {
+  animation: slideProgressFill 6s linear forwards;
+}
+
+.gallery-thumb.is-active.is-paused .gallery-thumb__bar {
+  animation-play-state: paused;
+}
+
+@keyframes slideProgressFill {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+/* Quick-Access Strip Premium Accent Sweep */
+.quick-tile {
+  position: relative;
+  overflow: hidden;
+  transition: background 0.22s ease, transform 0.22s var(--ease-out-expo);
+}
+
+.quick-tile::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--crimson-600);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.35s var(--ease-out-expo);
+}
+
+.quick-tile:hover::before {
+  transform: scaleX(1);
+}
+
+.quick-tile:hover .quick-tile__title {
+  color: var(--crimson-600);
+}
+
+/* Elevated Letter Card & Video Card Subtle Luxury */
+.letter-card {
+  position: relative;
+  box-shadow: 0 18px 48px rgba(9, 26, 54, 0.085), 0 2px 6px rgba(9, 26, 54, 0.04);
+}
+
+.video-card {
+  box-shadow: 0 24px 56px rgba(4, 12, 28, 0.34);
+}
+
+/* Policy Paper Cards — Direct PDF Badge & Book-Cover Sheen */
+.paper-card__cover {
+  position: relative;
+}
+
+.paper-card__pdf-badge {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  z-index: 3;
+  background: rgba(9, 26, 54, 0.9);
+  backdrop-filter: blur(6px);
+  color: var(--white);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  font-family: var(--font-display);
+  font-size: 0.62rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  padding: 0.24rem 0.48rem;
+  border-radius: 3px;
+  box-shadow: 0 4px 12px rgba(4, 12, 28, 0.38);
+  transition: background 0.22s ease, border-color 0.22s ease, transform 0.22s var(--ease-out-expo);
+}
+
+.paper-card:hover .paper-card__pdf-badge {
+  background: var(--crimson-600);
+  border-color: rgba(255, 255, 255, 0.45);
+  transform: translateY(-1px);
+}
+
+.paper-card__sheen {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(115deg, transparent 22%, rgba(255, 255, 255, 0.22) 48%, transparent 70%);
+  transform: translateX(-125%);
+  transition: transform 0.72s var(--ease-out-expo);
+  pointer-events: none;
+}
+
+.paper-card:hover .paper-card__sheen {
+  transform: translateX(125%);
+}
+
+.paper-card__cta {
+  color: var(--crimson-600);
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: transform 0.2s var(--ease-out-expo);
+}
+
+.paper-card:hover .paper-card__cta {
+  transform: translateX(2px);
+}
+
+/* ==========================================================================
+   BROADCAST-QUALITY OBJECTIVE EMBLEM STAGE & HOVER CHOREOGRAPHY (ALL 10)
+   ========================================================================== */
+.objective-card {
+  position: relative;
+  border: 1px solid rgba(9, 26, 54, 0.11);
+  box-shadow: 0 12px 34px rgba(9, 26, 54, 0.085);
+  transition: transform 0.32s var(--ease-out-expo), box-shadow 0.32s var(--ease-out-expo), border-color 0.28s ease;
+}
+
+.objective-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 26px 60px rgba(5, 16, 36, 0.24), 0 0 0 1px rgba(185, 18, 27, 0.25);
+  border-color: var(--crimson-600);
+}
+
+.objective-card__media {
+  background:
+    radial-gradient(ellipse 75% 65% at 50% 48%, #0e2f5c 0%, #051e40 62%, #03132b 100%);
+  border-bottom: 3px solid var(--crimson-600);
+  transition: background 0.35s ease;
+}
+
+.objective-card:hover .objective-card__media {
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 48%, #143c72 0%, #051e40 64%, #020e21 100%);
+}
+
+.objective-stage__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.85) 20%, transparent 82%);
+  -webkit-mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.85) 20%, transparent 82%);
+  opacity: 0.55;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.objective-card:hover .objective-stage__grid,
+.obj-hero__emblem:hover .objective-stage__grid {
+  opacity: 1;
+}
+
+/* Subtle broadcast viewfinder corner reticles */
+.objective-stage__corners {
+  position: absolute;
+  inset: 12px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.objective-stage__corners span {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: rgba(255, 255, 255, 0.2);
+  border-style: solid;
+  border-width: 0;
+  transition: border-color 0.3s ease, transform 0.3s var(--ease-out-expo);
+}
+
+.objective-stage__corners span:nth-child(1) { top: 0; left: 0; border-top-width: 1.5px; border-left-width: 1.5px; }
+.objective-stage__corners span:nth-child(2) { top: 0; right: 0; border-top-width: 1.5px; border-right-width: 1.5px; }
+.objective-stage__corners span:nth-child(3) { bottom: 0; left: 0; border-bottom-width: 1.5px; border-left-width: 1.5px; }
+.objective-stage__corners span:nth-child(4) { bottom: 0; right: 0; border-bottom-width: 1.5px; border-right-width: 1.5px; }
+
+.objective-card:hover .objective-stage__corners span,
+.obj-hero__emblem:hover .objective-stage__corners span {
+  border-color: rgba(207, 23, 33, 0.85);
+}
+
+.objective-card__num {
+  z-index: 4;
+  box-shadow: 0 4px 12px rgba(4, 12, 28, 0.45);
+}
+
+.objective-card__pill {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 4;
+  background: rgba(5, 16, 36, 0.74);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: rgba(255, 255, 255, 0.88);
+  font-family: var(--font-display);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.24rem 0.54rem;
+  border-radius: 2px;
+}
+
+.objective-stage__svg {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.obj-svg {
+  width: 100%;
+  height: 100%;
+  max-width: 260px;
+  max-height: 195px;
+  overflow: visible;
+}
+
+.objective-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--stone);
+}
+
+.objective-card__cta .cta-arrow {
+  display: inline-block;
+  transition: transform 0.25s var(--ease-out-expo);
+}
+
+.objective-card:hover .objective-card__cta .cta-arrow {
+  transform: translateX(4px);
+}
+
+/* --------------------------------------------------------------------------
+   DEFAULT IDLE STATES FOR ALL 10 ANIMATED SVG EMBLEMS
+   -------------------------------------------------------------------------- */
+/* 01 Deport */
+.dep-clouds-back,
+.dep-clouds-front,
+.dep-streaks,
+.dep-contrails,
+.dep-afterburner {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.dep-plane {
+  transform-origin: 120px 92px;
+  transition: transform 0.45s var(--ease-out-expo);
+}
+
+/* 02 Economy */
+.econ-grid,
+.econ-bar-glow,
+.econ-arrow-shadow,
+.econ-node {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.econ-bar {
+  transform-origin: center 140px;
+}
+
+.econ-arrow-line,
+.econ-arrow-shadow {
+  stroke-dasharray: 165;
+  stroke-dashoffset: 0;
+}
+
+.econ-arrow-head {
+  stroke-dasharray: 42;
+  stroke-dashoffset: 0;
+}
+
+/* 03 Foreign */
+.for-aura,
+.for-orbit-glow,
+.for-meridian {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.for-plane-orbit {
+  transform-origin: 116px 84px;
+}
+
+.for-plane-beacon {
+  opacity: 0;
+}
+
+/* 04 Infrastructure */
+.infra-cog-rotor {
+  transform-origin: 120px 103.5px;
+}
+
+.infra-spokes,
+.infra-energy-bar {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+/* 05 Burqa Unveiling */
+.burqa-aura,
+.burqa-revealed,
+.burqa-breeze {
+  opacity: 0;
+}
+
+.burqa-veil-group {
+  transform-origin: 120px 82px;
+  transition: transform 0.55s var(--ease-out-expo), opacity 0.45s ease;
+}
+
+.burqa-hair-left {
+  transform-origin: 108px 56px;
+}
+
+.burqa-hair-right {
+  transform-origin: 132px 56px;
+}
+
+/* 06 Legal Scales */
+.leg-beam {
+  transform-origin: 120px 45px;
+}
+
+.leg-pan-left {
+  transform-origin: 74px 48px;
+}
+
+.leg-pan-right {
+  transform-origin: 166px 48px;
+}
+
+.leg-spark {
+  transform-origin: 120px 45px;
+  opacity: 0;
+}
+
+/* 07 NHS Pulseometer */
+.nhs-monitor-grid,
+.nhs-ecg-layer {
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+
+.nhs-badge {
+  transform-origin: 120px 90px;
+}
+
+.nhs-ecg-glow,
+.nhs-ecg-core {
+  stroke-dasharray: 110 260;
+  stroke-dashoffset: 110;
+}
+
+.nhs-ecg-tip {
+  stroke-dasharray: 14 356;
+  stroke-dashoffset: 14;
+}
+
+/* 08 Gavel */
+.gav-hammer {
+  transform-origin: 174px 124px;
+}
+
+.gav-block {
+  transform-origin: 102px 140px;
+}
+
+.gav-ring,
+.gav-spark {
+  opacity: 0;
+  transform-origin: 102px 124px;
+}
+
+/* 09 Education Mortarboard */
+.edu-cap {
+  transform-origin: 120px 102px;
+}
+
+.edu-shadow {
+  transform-origin: 120px 150px;
+}
+
+.edu-tassel-drop {
+  transform-origin: 82px 115px;
+}
+
+.edu-arc,
+.edu-star {
+  opacity: 0;
+}
+
+/* 10 Elections Ballot */
+.elec-paper,
+.elec-hand,
+.elec-box {
+  transform-origin: 120px 116px;
+}
+
+.elec-slot-flash,
+.elec-check {
+  opacity: 0;
+}
+
+.elec-check {
+  stroke-dasharray: 38;
+  stroke-dashoffset: 38;
+}
+
+/* --------------------------------------------------------------------------
+   ACTIVE HOVER CHOREOGRAPHY (OBJECTIVE CARDS + DETAIL HERO EMBLEM)
+   -------------------------------------------------------------------------- */
+
+/* === 01. REVERSE MASS IMMIGRATION — JETLINER FLYING === */
+.objective-card:hover .dep-plane,
+.objective-card:focus-visible .dep-plane,
+.obj-hero__emblem:hover .dep-plane,
+.obj-hero__emblem.is-animating .dep-plane {
+  animation: depPlaneFly 2.2s ease-in-out infinite;
+}
+
+.objective-card:hover .dep-clouds-back,
+.objective-card:focus-visible .dep-clouds-back,
+.obj-hero__emblem:hover .dep-clouds-back,
+.obj-hero__emblem.is-animating .dep-clouds-back {
+  opacity: 1;
+  animation: depCloudsBack 2.4s linear infinite;
+}
+
+.objective-card:hover .dep-clouds-front,
+.objective-card:focus-visible .dep-clouds-front,
+.obj-hero__emblem:hover .dep-clouds-front,
+.obj-hero__emblem.is-animating .dep-clouds-front {
+  opacity: 1;
+  animation: depCloudsFront 1.5s linear infinite;
+}
+
+.objective-card:hover .dep-streaks,
+.objective-card:focus-visible .dep-streaks,
+.obj-hero__emblem:hover .dep-streaks,
+.obj-hero__emblem.is-animating .dep-streaks {
+  opacity: 1;
+}
+
+.objective-card:hover .dep-streak,
+.objective-card:focus-visible .dep-streak,
+.obj-hero__emblem:hover .dep-streak,
+.obj-hero__emblem.is-animating .dep-streak {
+  animation: depStreakFly 0.85s linear infinite;
+}
+
+.dep-streak.s2 { animation-delay: -0.22s !important; }
+.dep-streak.s3 { animation-delay: -0.45s !important; }
+.dep-streak.s4 { animation-delay: -0.68s !important; }
+
+.objective-card:hover .dep-contrails,
+.objective-card:focus-visible .dep-contrails,
+.obj-hero__emblem:hover .dep-contrails,
+.obj-hero__emblem.is-animating .dep-contrails {
+  opacity: 1;
+}
+
+.objective-card:hover .dep-trail,
+.objective-card:focus-visible .dep-trail,
+.obj-hero__emblem:hover .dep-trail,
+.obj-hero__emblem.is-animating .dep-trail {
+  stroke-dasharray: 28 10 14 8;
+  animation: depContrailStream 0.7s linear infinite;
+}
+
+.objective-card:hover .dep-afterburner,
+.objective-card:focus-visible .dep-afterburner,
+.obj-hero__emblem:hover .dep-afterburner,
+.obj-hero__emblem.is-animating .dep-afterburner {
+  opacity: 1;
+  animation: depBurnerPulse 0.45s ease-in-out infinite alternate;
+}
+
+@keyframes depPlaneFly {
+  0%   { transform: translate(-4px, 4px) rotate(0deg); }
+  30%  { transform: translate(8px, -6px) rotate(-2.8deg); }
+  62%  { transform: translate(4px, -2px) rotate(1.4deg); }
+  100% { transform: translate(-4px, 4px) rotate(0deg); }
+}
+
+@keyframes depCloudsBack {
+  0%   { transform: translate(65px, -18px); opacity: 0; }
+  15%  { opacity: 1; }
+  85%  { opacity: 1; }
+  100% { transform: translate(-180px, 48px); opacity: 0; }
+}
+
+@keyframes depCloudsFront {
+  0%   { transform: translate(85px, -22px); opacity: 0; }
+  15%  { opacity: 1; }
+  85%  { opacity: 1; }
+  100% { transform: translate(-220px, 58px); opacity: 0; }
+}
+
+@keyframes depStreakFly {
+  0%   { transform: translate(48px, -13px); opacity: 0; }
+  25%  { opacity: 0.9; }
+  75%  { opacity: 0.9; }
+  100% { transform: translate(-110px, 30px); opacity: 0; }
+}
+
+@keyframes depContrailStream {
+  from { stroke-dashoffset: 0; }
+  to   { stroke-dashoffset: -60; }
+}
+
+@keyframes depBurnerPulse {
+  from { opacity: 0.55; transform: scaleX(0.85); }
+  to   { opacity: 1; transform: scaleX(1.25); }
+}
+
+/* === 02. ECONOMY — BARS POPULATING + ARROW SWEEPING ACROSS THE TOP === */
+.objective-card:hover .econ-grid,
+.objective-card:focus-visible .econ-grid,
+.obj-hero__emblem:hover .econ-grid,
+.obj-hero__emblem.is-animating .econ-grid {
+  opacity: 1;
+}
+
+.objective-card:hover .econ-bar-glow,
+.objective-card:focus-visible .econ-bar-glow,
+.obj-hero__emblem:hover .econ-bar-glow,
+.obj-hero__emblem.is-animating .econ-bar-glow {
+  opacity: 1;
+}
+
+.objective-card:hover .econ-bar-1,
+.objective-card:focus-visible .econ-bar-1,
+.obj-hero__emblem:hover .econ-bar-1,
+.obj-hero__emblem.is-animating .econ-bar-1 {
+  animation: econBarPop 2.4s var(--ease-out-expo) infinite;
+}
+
+.objective-card:hover .econ-bar-2,
+.objective-card:focus-visible .econ-bar-2,
+.obj-hero__emblem:hover .econ-bar-2,
+.obj-hero__emblem.is-animating .econ-bar-2 {
+  animation: econBarPop2 2.4s var(--ease-out-expo) infinite;
+}
+
+.objective-card:hover .econ-bar-3,
+.objective-card:focus-visible .econ-bar-3,
+.obj-hero__emblem:hover .econ-bar-3,
+.obj-hero__emblem.is-animating .econ-bar-3 {
+  animation: econBarPop3 2.4s var(--ease-out-expo) infinite;
+}
+
+.objective-card:hover .econ-bar-4,
+.objective-card:focus-visible .econ-bar-4,
+.obj-hero__emblem:hover .econ-bar-4,
+.obj-hero__emblem.is-animating .econ-bar-4 {
+  animation: econBarPop4 2.4s var(--ease-out-expo) infinite;
+}
+
+.objective-card:hover .econ-arrow-line,
+.objective-card:focus-visible .econ-arrow-line,
+.obj-hero__emblem:hover .econ-arrow-line,
+.obj-hero__emblem.is-animating .econ-arrow-line {
+  animation: econArrowDraw 2.4s ease-out infinite;
+}
+
+.objective-card:hover .econ-arrow-shadow,
+.objective-card:focus-visible .econ-arrow-shadow,
+.obj-hero__emblem:hover .econ-arrow-shadow,
+.obj-hero__emblem.is-animating .econ-arrow-shadow {
+  opacity: 0.85;
+  animation: econArrowDraw 2.4s ease-out infinite;
+}
+
+.objective-card:hover .econ-arrow-head,
+.objective-card:focus-visible .econ-arrow-head,
+.obj-hero__emblem:hover .econ-arrow-head,
+.obj-hero__emblem.is-animating .econ-arrow-head {
+  animation: econArrowHead 2.4s ease-out infinite;
+}
+
+.objective-card:hover .econ-node.n1,
+.objective-card:focus-visible .econ-node.n1,
+.obj-hero__emblem:hover .econ-node.n1,
+.obj-hero__emblem.is-animating .econ-node.n1 {
+  animation: econNode1 2.4s ease-out infinite;
+}
+
+.objective-card:hover .econ-node.n2,
+.objective-card:focus-visible .econ-node.n2,
+.obj-hero__emblem:hover .econ-node.n2,
+.obj-hero__emblem.is-animating .econ-node.n2 {
+  animation: econNode2 2.4s ease-out infinite;
+}
+
+.objective-card:hover .econ-node.n3,
+.objective-card:focus-visible .econ-node.n3,
+.obj-hero__emblem:hover .econ-node.n3,
+.obj-hero__emblem.is-animating .econ-node.n3 {
+  animation: econNode3 2.4s ease-out infinite;
+}
+
+@keyframes econBarPop {
+  0%, 4%   { transform: scaleY(0.06); opacity: 0.4; }
+  20%, 86% { transform: scaleY(1); opacity: 1; }
+  96%, 100%{ transform: scaleY(0.06); opacity: 0.4; }
+}
+@keyframes econBarPop2 {
+  0%, 14%  { transform: scaleY(0.06); opacity: 0.35; }
+  34%, 86% { transform: scaleY(1); opacity: 1; }
+  96%, 100%{ transform: scaleY(0.06); opacity: 0.35; }
+}
+@keyframes econBarPop3 {
+  0%, 26%  { transform: scaleY(0.06); opacity: 0.35; }
+  46%, 86% { transform: scaleY(1); opacity: 1; }
+  96%, 100%{ transform: scaleY(0.06); opacity: 0.35; }
+}
+@keyframes econBarPop4 {
+  0%, 38%  { transform: scaleY(0.06); opacity: 0.35; }
+  60%, 86% { transform: scaleY(1); opacity: 1; }
+  96%, 100%{ transform: scaleY(0.06); opacity: 0.35; }
+}
+@keyframes econArrowDraw {
+  0%, 8%   { stroke-dashoffset: 165; }
+  62%, 86% { stroke-dashoffset: 0; }
+  96%, 100%{ stroke-dashoffset: 165; }
+}
+@keyframes econArrowHead {
+  0%, 54%  { stroke-dashoffset: 42; opacity: 0; }
+  66%, 86% { stroke-dashoffset: 0; opacity: 1; }
+  96%, 100%{ stroke-dashoffset: 42; opacity: 0; }
+}
+@keyframes econNode1 {
+  0%, 28%  { opacity: 0; }
+  36%, 86% { opacity: 1; }
+  95%, 100%{ opacity: 0; }
+}
+@keyframes econNode2 {
+  0%, 42%  { opacity: 0; }
+  50%, 86% { opacity: 1; }
+  95%, 100%{ opacity: 0; }
+}
+@keyframes econNode3 {
+  0%, 58%  { opacity: 0; }
+  68%      { opacity: 1; }
+  86%      { opacity: 0.85; }
+  95%, 100%{ opacity: 0; }
+}
+
+/* === 03. FOREIGN POLICY — PLANE ORBITING CLEANLY AROUND THE GLOBE === */
+.objective-card:hover .for-aura,
+.objective-card:focus-visible .for-aura,
+.obj-hero__emblem:hover .for-aura,
+.obj-hero__emblem.is-animating .for-aura {
+  opacity: 1;
+}
+
+.objective-card:hover .for-meridian,
+.objective-card:focus-visible .for-meridian,
+.obj-hero__emblem:hover .for-meridian,
+.obj-hero__emblem.is-animating .for-meridian {
+  opacity: 1;
+}
+
+.objective-card:hover .for-plane-orbit,
+.objective-card:focus-visible .for-plane-orbit,
+.obj-hero__emblem:hover .for-plane-orbit,
+.obj-hero__emblem.is-animating .for-plane-orbit {
+  animation: forPlaneOrbit 2.8s linear infinite;
+}
+
+.objective-card:hover .for-orbit-ring,
+.objective-card:focus-visible .for-orbit-ring,
+.obj-hero__emblem:hover .for-orbit-ring,
+.obj-hero__emblem.is-animating .for-orbit-ring {
+  animation: forOrbitDash 2.8s linear infinite;
+}
+
+.objective-card:hover .for-orbit-glow,
+.objective-card:focus-visible .for-orbit-glow,
+.obj-hero__emblem:hover .for-orbit-glow,
+.obj-hero__emblem.is-animating .for-orbit-glow {
+  opacity: 0.95;
+  animation: forGlowChase 2.8s linear infinite;
+}
+
+.objective-card:hover .for-plane-beacon,
+.objective-card:focus-visible .for-plane-beacon,
+.obj-hero__emblem:hover .for-plane-beacon,
+.obj-hero__emblem.is-animating .for-plane-beacon {
+  opacity: 1;
+  animation: beaconBlink 0.7s ease-in-out infinite alternate;
+}
+
+@keyframes forPlaneOrbit {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(-360deg); }
+}
+
+@keyframes forOrbitDash {
+  from { stroke-dashoffset: 0; }
+  to   { stroke-dashoffset: 68; }
+}
+
+@keyframes forGlowChase {
+  from { stroke-dashoffset: 0; }
+  to   { stroke-dashoffset: 342; }
+}
+
+@keyframes beaconBlink {
+  from { opacity: 0.35; }
+  to   { opacity: 1; }
+}
+
+/* === 04. INFRASTRUCTURE — COG TURNING UNDER CITY + POWERED SKYLINE === */
+.objective-card:hover .infra-cog-rotor,
+.objective-card:focus-visible .infra-cog-rotor,
+.obj-hero__emblem:hover .infra-cog-rotor,
+.obj-hero__emblem.is-animating .infra-cog-rotor {
+  animation: infraCogSpin 3.6s linear infinite;
+}
+
+.objective-card:hover .infra-spokes,
+.objective-card:focus-visible .infra-spokes,
+.obj-hero__emblem:hover .infra-spokes,
+.obj-hero__emblem.is-animating .infra-spokes {
+  opacity: 1;
+}
+
+.objective-card:hover .infra-energy-bar,
+.objective-card:focus-visible .infra-energy-bar,
+.obj-hero__emblem:hover .infra-energy-bar,
+.obj-hero__emblem.is-animating .infra-energy-bar {
+  opacity: 1;
+  animation: infraPowerPulse 1.4s ease-in-out infinite alternate;
+}
+
+.objective-card:hover .infra-win,
+.objective-card:focus-visible .infra-win,
+.obj-hero__emblem:hover .infra-win,
+.obj-hero__emblem.is-animating .infra-win {
+  animation: infraWinPulse 1.8s ease-in-out infinite;
+}
+
+.infra-win.w2 { animation-delay: 0.2s !important; }
+.infra-win.w3 { animation-delay: 0.35s !important; }
+.infra-win.w4 { animation-delay: 0.55s !important; }
+.infra-win.w5 { animation-delay: 0.75s !important; }
+.infra-win.w6 { animation-delay: 0.95s !important; }
+.infra-win.w7 { animation-delay: 1.1s !important; }
+.infra-win.w8 { animation-delay: 1.3s !important; }
+
+@keyframes infraCogSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes infraPowerPulse {
+  from { opacity: 0.45; }
+  to   { opacity: 1; }
+}
+
+@keyframes infraWinPulse {
+  0%, 100% { fill: #ffffff; opacity: 0.9; }
+  50%      { fill: #ffd166; opacity: 1; }
+}
+
+/* === 05. CULTURAL FOUNDATIONS — VEIL LIFTS OFF & LONG HAIR FLICKS OUT === */
+.objective-card:hover .burqa-veil-group,
+.objective-card:focus-visible .burqa-veil-group,
+.obj-hero__emblem:hover .burqa-veil-group,
+.obj-hero__emblem.is-animating .burqa-veil-group {
+  animation: burqaVeilOff 2.8s var(--ease-out-expo) forwards;
+}
+
+.objective-card:hover .burqa-revealed,
+.objective-card:focus-visible .burqa-revealed,
+.obj-hero__emblem:hover .burqa-revealed,
+.obj-hero__emblem.is-animating .burqa-revealed {
+  animation: burqaRevealFace 2.8s var(--ease-out-expo) forwards;
+}
+
+.objective-card:hover .burqa-hair-left,
+.objective-card:focus-visible .burqa-hair-left,
+.obj-hero__emblem:hover .burqa-hair-left,
+.obj-hero__emblem.is-animating .burqa-hair-left {
+  animation: burqaHairFlickLeft 2.8s var(--ease-out-expo) forwards;
+}
+
+.objective-card:hover .burqa-hair-right,
+.objective-card:focus-visible .burqa-hair-right,
+.obj-hero__emblem:hover .burqa-hair-right,
+.obj-hero__emblem.is-animating .burqa-hair-right {
+  animation: burqaHairFlickRight 2.8s var(--ease-out-expo) forwards;
+}
+
+.objective-card:hover .burqa-aura,
+.objective-card:focus-visible .burqa-aura,
+.obj-hero__emblem:hover .burqa-aura,
+.obj-hero__emblem.is-animating .burqa-aura {
+  animation: burqaAuraIn 1.2s 0.25s ease-out forwards;
+}
+
+.objective-card:hover .burqa-breeze,
+.objective-card:focus-visible .burqa-breeze,
+.obj-hero__emblem:hover .burqa-breeze,
+.obj-hero__emblem.is-animating .burqa-breeze {
+  animation: burqaBreezeSweep 1.3s 0.15s ease-out forwards;
+}
+
+@keyframes burqaVeilOff {
+  0%   { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+  22%  { transform: translate(12px, -8px) rotate(8deg) scale(0.96); opacity: 0.9; }
+  55%  { transform: translate(56px, -14px) rotate(22deg) scale(0.8); opacity: 0; }
+  100% { transform: translate(62px, -16px) rotate(24deg) scale(0.78); opacity: 0; }
+}
+
+@keyframes burqaRevealFace {
+  0%, 10% { opacity: 0; transform: scale(0.95); }
+  36%     { opacity: 1; transform: scale(1); }
+  100%    { opacity: 1; transform: scale(1); }
+}
+
+@keyframes burqaHairFlickLeft {
+  0%, 16% { transform: scaleX(0.32) scaleY(0.82) rotate(-26deg); opacity: 0; }
+  40%     { transform: scaleX(1.16) scaleY(1.04) rotate(11deg); opacity: 1; }
+  60%     { transform: scaleX(0.96) scaleY(1) rotate(-4deg); opacity: 1; }
+  80%     { transform: scaleX(1.04) scaleY(1.01) rotate(3deg); opacity: 1; }
+  100%    { transform: scaleX(1) scaleY(1) rotate(0deg); opacity: 1; }
+}
+
+@keyframes burqaHairFlickRight {
+  0%, 16% { transform: scaleX(0.32) scaleY(0.82) rotate(26deg); opacity: 0; }
+  40%     { transform: scaleX(1.16) scaleY(1.04) rotate(-11deg); opacity: 1; }
+  60%     { transform: scaleX(0.96) scaleY(1) rotate(4deg); opacity: 1; }
+  80%     { transform: scaleX(1.04) scaleY(1.01) rotate(-3deg); opacity: 1; }
+  100%    { transform: scaleX(1) scaleY(1) rotate(0deg); opacity: 1; }
+}
+
+@keyframes burqaAuraIn {
+  from { opacity: 0; transform: scale(0.75); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes burqaBreezeSweep {
+  0%   { opacity: 0; transform: translate(-18px, 12px); }
+  35%  { opacity: 0.9; }
+  100% { opacity: 0; transform: translate(24px, -16px); }
+}
+
+/* === 06. MAKE BRITAIN SAFE AGAIN — SCALES MOVING AS THEY BALANCE === */
+.objective-card:hover .leg-beam,
+.objective-card:focus-visible .leg-beam,
+.obj-hero__emblem:hover .leg-beam,
+.obj-hero__emblem.is-animating .leg-beam {
+  animation: scalesBalance 2.6s ease-in-out infinite;
+}
+
+.objective-card:hover .leg-pan-left,
+.objective-card:focus-visible .leg-pan-left,
+.objective-card:hover .leg-pan-right,
+.objective-card:focus-visible .leg-pan-right,
+.obj-hero__emblem:hover .leg-pan-left,
+.obj-hero__emblem:hover .leg-pan-right,
+.obj-hero__emblem.is-animating .leg-pan-left,
+.obj-hero__emblem.is-animating .leg-pan-right {
+  animation: scalesCounterHang 2.6s ease-in-out infinite;
+}
+
+.objective-card:hover .leg-spark,
+.objective-card:focus-visible .leg-spark,
+.obj-hero__emblem:hover .leg-spark,
+.obj-hero__emblem.is-animating .leg-spark {
+  animation: scalesEquilibriumSpark 2.6s ease-out infinite;
+}
+
+@keyframes scalesBalance {
+  0%   { transform: rotate(0deg); }
+  16%  { transform: rotate(-14deg); }
+  36%  { transform: rotate(11deg); }
+  54%  { transform: rotate(-6deg); }
+  68%  { transform: rotate(3deg); }
+  80%  { transform: rotate(0deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes scalesCounterHang {
+  0%   { transform: rotate(0deg); }
+  16%  { transform: rotate(14deg); }
+  36%  { transform: rotate(-11deg); }
+  54%  { transform: rotate(6deg); }
+  68%  { transform: rotate(-3deg); }
+  80%  { transform: rotate(0deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes scalesEquilibriumSpark {
+  0%, 74%  { opacity: 0; transform: scale(0.6); }
+  82%      { opacity: 0.95; transform: scale(1.15); }
+  94%, 100%{ opacity: 0; transform: scale(1.55); }
+}
+
+/* === 07. RESTORE THE NHS — PULSEOMETER RUNNING THROUGH NHS LOGO === */
+.objective-card:hover .nhs-monitor-grid,
+.objective-card:focus-visible .nhs-monitor-grid,
+.obj-hero__emblem:hover .nhs-monitor-grid,
+.obj-hero__emblem.is-animating .nhs-monitor-grid {
+  opacity: 1;
+}
+
+.objective-card:hover .nhs-ecg-layer,
+.objective-card:focus-visible .nhs-ecg-layer,
+.obj-hero__emblem:hover .nhs-ecg-layer,
+.obj-hero__emblem.is-animating .nhs-ecg-layer {
+  opacity: 1;
+}
+
+.objective-card:hover .nhs-badge,
+.objective-card:focus-visible .nhs-badge,
+.obj-hero__emblem:hover .nhs-badge,
+.obj-hero__emblem.is-animating .nhs-badge {
+  animation: nhsHeartbeatThump 1.55s ease-in-out infinite;
+}
+
+.objective-card:hover .nhs-ecg-glow,
+.objective-card:focus-visible .nhs-ecg-glow,
+.objective-card:hover .nhs-ecg-core,
+.objective-card:focus-visible .nhs-ecg-core,
+.obj-hero__emblem:hover .nhs-ecg-glow,
+.obj-hero__emblem:hover .nhs-ecg-core,
+.obj-hero__emblem.is-animating .nhs-ecg-glow,
+.obj-hero__emblem.is-animating .nhs-ecg-core {
+  animation: nhsEcgSweep 1.55s linear infinite;
+}
+
+.objective-card:hover .nhs-ecg-tip,
+.objective-card:focus-visible .nhs-ecg-tip,
+.obj-hero__emblem:hover .nhs-ecg-tip,
+.obj-hero__emblem.is-animating .nhs-ecg-tip {
+  animation: nhsEcgTipSweep 1.55s linear infinite;
+}
+
+@keyframes nhsEcgSweep {
+  from { stroke-dashoffset: 110; }
+  to   { stroke-dashoffset: -260; }
+}
+
+@keyframes nhsEcgTipSweep {
+  from { stroke-dashoffset: 14; }
+  to   { stroke-dashoffset: -356; }
+}
+
+@keyframes nhsHeartbeatThump {
+  0%, 34%, 56%, 100% { transform: scale(1); }
+  42%                { transform: scale(1.045); }
+  48%                { transform: scale(0.99); }
+}
+
+/* === 08. RESTORE CIVIL LIBERTIES — GAVEL BANGING DOWN === */
+.objective-card:hover .gav-hammer,
+.objective-card:focus-visible .gav-hammer,
+.obj-hero__emblem:hover .gav-hammer,
+.obj-hero__emblem.is-animating .gav-hammer {
+  animation: gavelStrike 1.75s cubic-bezier(0.32, 0.02, 0.24, 1) infinite;
+}
+
+.objective-card:hover .gav-block,
+.objective-card:focus-visible .gav-block,
+.obj-hero__emblem:hover .gav-block,
+.obj-hero__emblem.is-animating .gav-block {
+  animation: gavelBlockRecoil 1.75s ease-out infinite;
+}
+
+.objective-card:hover .gav-ring.r1,
+.objective-card:focus-visible .gav-ring.r1,
+.obj-hero__emblem:hover .gav-ring.r1,
+.obj-hero__emblem.is-animating .gav-ring.r1 {
+  animation: gavelShockwave 1.75s ease-out infinite;
+}
+
+.objective-card:hover .gav-ring.r2,
+.objective-card:focus-visible .gav-ring.r2,
+.obj-hero__emblem:hover .gav-ring.r2,
+.obj-hero__emblem.is-animating .gav-ring.r2 {
+  animation: gavelShockwaveOuter 1.75s ease-out infinite;
+}
+
+.objective-card:hover .gav-spark,
+.objective-card:focus-visible .gav-spark,
+.obj-hero__emblem:hover .gav-spark,
+.obj-hero__emblem.is-animating .gav-spark {
+  animation: gavelSparks 1.75s ease-out infinite;
+}
+
+@keyframes gavelStrike {
+  0%   { transform: rotate(0deg); }
+  18%  { transform: rotate(18deg); }
+  29%  { transform: rotate(-17deg); }
+  37%  { transform: rotate(-8deg); }
+  52%  { transform: rotate(14deg); }
+  62%  { transform: rotate(-17deg); }
+  74%  { transform: rotate(-5deg); }
+  92%, 100% { transform: rotate(0deg); }
+}
+
+@keyframes gavelBlockRecoil {
+  0%, 27%, 60%, 100% { transform: translateY(0) scaleX(1); }
+  30%, 63%           { transform: translateY(3px) scaleX(1.04); }
+  36%, 69%           { transform: translateY(0) scaleX(1); }
+}
+
+@keyframes gavelShockwave {
+  0%, 27%  { opacity: 0; transform: scale(0.55); }
+  31%      { opacity: 1; transform: scale(0.95); }
+  46%      { opacity: 0; transform: scale(1.42); }
+  60%      { opacity: 0; transform: scale(0.55); }
+  64%      { opacity: 1; transform: scale(0.95); }
+  80%, 100%{ opacity: 0; transform: scale(1.48); }
+}
+
+@keyframes gavelShockwaveOuter {
+  0%, 29%  { opacity: 0; transform: scale(0.6); }
+  35%      { opacity: 0.78; transform: scale(1.05); }
+  50%      { opacity: 0; transform: scale(1.52); }
+  62%      { opacity: 0; transform: scale(0.6); }
+  68%      { opacity: 0.78; transform: scale(1.05); }
+  84%, 100%{ opacity: 0; transform: scale(1.56); }
+}
+
+@keyframes gavelSparks {
+  0%, 28%  { opacity: 0; transform: scale(0.6); }
+  32%      { opacity: 1; transform: scale(1.12); }
+  43%      { opacity: 0; transform: scale(1.3); }
+  61%      { opacity: 0; transform: scale(0.6); }
+  65%      { opacity: 1; transform: scale(1.12); }
+  77%, 100%{ opacity: 0; transform: scale(1.3); }
+}
+
+/* === 09. EDUCATION — MORTARBOARD THROWN HIGH INTO THE AIR === */
+.objective-card:hover .edu-cap,
+.objective-card:focus-visible .edu-cap,
+.obj-hero__emblem:hover .edu-cap,
+.obj-hero__emblem.is-animating .edu-cap {
+  animation: mortarThrow 1.9s cubic-bezier(0.22, 0.78, 0.34, 1) infinite;
+}
+
+.objective-card:hover .edu-shadow,
+.objective-card:focus-visible .edu-shadow,
+.obj-hero__emblem:hover .edu-shadow,
+.obj-hero__emblem.is-animating .edu-shadow {
+  animation: mortarShadow 1.9s ease-in-out infinite;
+}
+
+.objective-card:hover .edu-tassel-drop,
+.objective-card:focus-visible .edu-tassel-drop,
+.obj-hero__emblem:hover .edu-tassel-drop,
+.obj-hero__emblem.is-animating .edu-tassel-drop {
+  animation: mortarTasselWhip 1.9s ease-in-out infinite;
+}
+
+.objective-card:hover .edu-arc,
+.objective-card:focus-visible .edu-arc,
+.obj-hero__emblem:hover .edu-arc,
+.obj-hero__emblem.is-animating .edu-arc {
+  animation: mortarArcs 1.9s ease-out infinite;
+}
+
+.objective-card:hover .edu-star,
+.objective-card:focus-visible .edu-star,
+.obj-hero__emblem:hover .edu-star,
+.obj-hero__emblem.is-animating .edu-star {
+  animation: mortarStars 1.9s ease-out infinite;
+}
+
+.edu-star.s2 { animation-delay: 0.14s !important; }
+.edu-star.s3 { animation-delay: 0.24s !important; }
+
+@keyframes mortarThrow {
+  0%   { transform: translateY(0) rotate(0deg) scale(1); }
+  12%  { transform: translateY(7px) rotate(2deg) scale(1.04, 0.92); }
+  44%  { transform: translateY(-42px) rotate(-13deg) scale(1.06); }
+  58%  { transform: translateY(-46px) rotate(9deg) scale(1.05); }
+  84%  { transform: translateY(4px) rotate(-2deg) scale(1.02, 0.96); }
+  94%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+}
+
+@keyframes mortarShadow {
+  0%, 100% { transform: scaleX(1); opacity: 0.4; }
+  12%      { transform: scaleX(1.12); opacity: 0.5; }
+  50%      { transform: scaleX(0.42); opacity: 0.14; }
+  84%      { transform: scaleX(1.06); opacity: 0.45; }
+}
+
+@keyframes mortarTasselWhip {
+  0%   { transform: rotate(0deg); }
+  14%  { transform: rotate(-10deg); }
+  40%  { transform: rotate(36deg); }
+  62%  { transform: rotate(-28deg); }
+  84%  { transform: rotate(16deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes mortarArcs {
+  0%, 14%  { opacity: 0; stroke-dashoffset: 24; }
+  36%      { opacity: 0.85; stroke-dashoffset: 0; }
+  68%, 100%{ opacity: 0; stroke-dashoffset: -18; }
+}
+
+@keyframes mortarStars {
+  0%, 28%  { opacity: 0; transform: scale(0.3); }
+  48%      { opacity: 1; transform: scale(1.15); }
+  74%, 100%{ opacity: 0; transform: scale(0.4); }
+}
+
+/* === 10. ELECTION INTEGRITY — BALLOT PAPER POSTED CLEANLY INTO BOX === */
+.objective-card:hover .elec-paper,
+.objective-card:focus-visible .elec-paper,
+.obj-hero__emblem:hover .elec-paper,
+.obj-hero__emblem.is-animating .elec-paper {
+  animation: ballotPostPaper 2.35s var(--ease-out-expo) infinite;
+}
+
+.objective-card:hover .elec-hand,
+.objective-card:focus-visible .elec-hand,
+.obj-hero__emblem:hover .elec-hand,
+.obj-hero__emblem.is-animating .elec-hand {
+  animation: ballotPostHand 2.35s var(--ease-out-expo) infinite;
+}
+
+.objective-card:hover .elec-box,
+.objective-card:focus-visible .elec-box,
+.obj-hero__emblem:hover .elec-box,
+.obj-hero__emblem.is-animating .elec-box {
+  animation: ballotBoxConfirm 2.35s ease-out infinite;
+}
+
+.objective-card:hover .elec-slot-flash,
+.objective-card:focus-visible .elec-slot-flash,
+.obj-hero__emblem:hover .elec-slot-flash,
+.obj-hero__emblem.is-animating .elec-slot-flash {
+  animation: ballotSlotGlow 2.35s ease-out infinite;
+}
+
+.objective-card:hover .elec-check,
+.objective-card:focus-visible .elec-check,
+.obj-hero__emblem:hover .elec-check,
+.obj-hero__emblem.is-animating .elec-check {
+  animation: ballotCheckDraw 2.35s ease-out infinite;
+}
+
+@keyframes ballotPostPaper {
+  0%, 8%   { transform: translateY(-6px); opacity: 1; }
+  44%      { transform: translateY(56px); opacity: 1; }
+  50%, 82% { transform: translateY(58px); opacity: 0; }
+  88%      { transform: translateY(-16px); opacity: 0; }
+  100%     { transform: translateY(-6px); opacity: 1; }
+}
+
+@keyframes ballotPostHand {
+  0%, 8%   { transform: translate(0, -6px) rotate(0deg); }
+  36%      { transform: translate(0, 26px) rotate(-4deg); }
+  52%      { transform: translate(16px, -12px) rotate(12deg); }
+  80%      { transform: translate(16px, -12px) rotate(12deg); }
+  100%     { transform: translate(0, -6px) rotate(0deg); }
+}
+
+@keyframes ballotBoxConfirm {
+  0%, 42%, 62%, 100% { transform: translateY(0); }
+  49%                { transform: translateY(3px); }
+}
+
+@keyframes ballotSlotGlow {
+  0%, 40%  { opacity: 0; }
+  49%      { opacity: 1; }
+  66%, 100%{ opacity: 0; }
+}
+
+@keyframes ballotCheckDraw {
+  0%, 46%  { opacity: 0; stroke-dashoffset: 38; }
+  62%      { opacity: 1; stroke-dashoffset: 0; }
+  80%      { opacity: 1; stroke-dashoffset: 0; }
+  92%, 100%{ opacity: 0; stroke-dashoffset: 0; }
+}
+
+/* ==========================================================================
+   OBJECTIVE DETAIL PAGES (ALL 10 VERBATIM NATIONAL OBJECTIVE PAGES)
+   ========================================================================== */
+.page-banner--objective {
+  padding: 2.8rem 0 2.6rem;
+}
+
+.obj-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 2.2rem;
+  align-items: center;
+}
+
+.obj-hero__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-bottom: 0.9rem;
+}
+
+.obj-hero__count {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.obj-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 1.25rem;
+}
+
+.obj-hero__emblem {
+  position: relative;
+  width: 260px;
+  height: 196px;
+  border-radius: var(--radius-md);
+  background: radial-gradient(ellipse 80% 72% at 50% 48%, #123769 0%, #051e40 65%, #031126 100%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-bottom: 3px solid var(--crimson-600);
+  box-shadow: 0 22px 50px rgba(3, 10, 24, 0.55);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.28s var(--ease-out-expo), border-color 0.25s ease;
+}
+
+.obj-hero__emblem:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 255, 255, 0.42);
+}
+
+.obj-detail-layout {
+  display: grid;
+  grid-template-columns: 295px minmax(0, 1fr);
+  gap: 2.25rem;
+  align-items: start;
+}
+
+.obj-detail-layout--single {
+  grid-template-columns: minmax(0, 860px);
+  justify-content: center;
+}
+
+.obj-toc-wrap {
+  position: sticky;
+  top: calc(var(--header-h) + 1.5rem);
+}
+
+.obj-toc-card {
+  background: var(--white);
+  border: 1px solid var(--slate-200);
+  border-top: 4px solid var(--navy-900);
+  border-radius: var(--radius-md);
+  padding: 1.35rem 1.2rem;
+  box-shadow: var(--shadow-card);
+}
+
+.obj-toc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  max-height: calc(100vh - 210px);
+  overflow-y: auto;
+  padding-right: 0.2rem;
+}
+
+.obj-toc__item {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-left: 3px solid transparent;
+  padding: 0.52rem 0.6rem;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--slate-700);
+  font-size: 0.82rem;
+  line-height: 1.38;
+  font-weight: 600;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.obj-toc__item:hover {
+  background: var(--alabaster);
+  color: var(--navy-900);
+}
+
+.obj-toc__item.is-active {
+  background: #fff5f5;
+  border-left-color: var(--crimson-600);
+  color: var(--navy-900);
+  font-weight: 700;
+}
+
+.obj-toc__num {
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 900;
+  color: var(--crimson-600);
+  padding-top: 0.1rem;
+}
+
+.obj-commitments-col {
+  display: grid;
+  gap: 1.55rem;
+}
+
+.commitment-card {
+  background: var(--white);
+  border: 1px solid var(--slate-200);
+  border-left: 4px solid var(--navy-900);
+  border-radius: var(--radius-md);
+  padding: 2rem 2.25rem;
+  box-shadow: var(--shadow-card);
+  scroll-margin-top: 96px;
+  transition: border-left-color 0.24s ease, box-shadow 0.24s ease;
+}
+
+.commitment-card:hover {
+  border-left-color: var(--crimson-600);
+  box-shadow: 0 18px 44px rgba(9, 26, 54, 0.11);
+}
+
+.commitment-card__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding-bottom: 1.05rem;
+  margin-bottom: 1.15rem;
+  border-bottom: 1px solid var(--stone);
+}
+
+.commitment-card__num {
+  flex-shrink: 0;
+  background: var(--navy-900);
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  padding: 0.34rem 0.56rem;
+  border-radius: 3px;
+  margin-top: 0.2rem;
+}
+
+.commitment-card:hover .commitment-card__num {
+  background: var(--crimson-600);
+}
+
+.commitment-card__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.18rem, 2.2vw, 1.48rem);
+  font-weight: 900;
+  line-height: 1.24;
+  letter-spacing: -0.015em;
+  color: var(--navy-900);
+  margin: 0;
+}
+
+.commitment-card__title em {
+  color: var(--crimson-600);
+  font-style: italic;
+}
+
+.commitment-card__body {
+  display: grid;
+  gap: 0.95rem;
+}
+
+.commitment-card__body p {
+  margin: 0;
+  font-size: 1.01rem;
+  line-height: 1.76;
+  color: var(--slate-700);
+}
+
+.commitment-card__body p:first-child {
+  font-family: var(--font-serif);
+  font-size: 1.06rem;
+  font-weight: 700;
+  color: var(--navy-900);
+  line-height: 1.68;
+}
+
+/* Previous / Next Objective Pager */
+.obj-pager {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.1rem;
+  margin-top: 0.5rem;
+}
+
+.obj-pager__btn {
+  background: var(--white);
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-md);
+  padding: 1.25rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  text-align: left;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.22s var(--ease-out-expo), border-color 0.2s ease, box-shadow 0.22s ease;
+}
+
+.obj-pager__btn--next {
+  text-align: right;
+  align-items: flex-end;
+}
+
+.obj-pager__btn:hover {
+  transform: translateY(-3px);
+  border-color: var(--crimson-600);
+  box-shadow: var(--shadow-card-lg);
+}
+
+.obj-pager__dir {
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--crimson-600);
+}
+
+.obj-pager__name {
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 900;
+  color: var(--navy-900);
+  line-height: 1.28;
+}
+
+/* Responsive Objective Detail & Mobile Safeguards */
+@media (max-width: 1040px) {
+  .obj-hero {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .obj-hero__emblem {
+    width: 100%;
+    max-width: 300px;
+    height: 190px;
+  }
+
+  .obj-detail-layout {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .obj-toc-wrap {
+    position: static;
+  }
+
+  .obj-toc-list {
+    max-height: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .commitment-card {
+    padding: 1.4rem 1.2rem;
+  }
+
+  .commitment-card__head {
+    gap: 0.7rem;
+  }
+
+  .obj-pager {
+    grid-template-columns: 1fr;
+  }
+
+  .obj-pager__btn--next {
+    text-align: left;
+    align-items: flex-start;
+  }
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .obj-svg *,
+  .gallery-thumb__bar,
+  .btn--crimson::after,
+  .paper-card__sheen {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

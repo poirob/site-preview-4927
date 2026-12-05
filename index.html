@@ -81,6 +81,7 @@
       <button class="mobile-pill-tab" type="button" data-tab="donate">Donate</button>
       <button class="mobile-pill-tab mobile-pill-tab--crimson" type="button" data-tab="join">Join Us</button>
     </nav>
+    <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
   </header>
 
   <main id="main-content">
@@ -335,6 +336,13 @@
           <div id="objectives-grid" class="objectives-grid"></div>
         </div>
       </div>
+    </section>
+
+    <!-- ===================================================================
+         PAGE 2B: OBJECTIVE DETAIL VIEW (ALL 10 FULL VERBATIM OBJECTIVE PAGES)
+         =================================================================== -->
+    <section id="panel-objective-detail" class="tab-panel" aria-label="Objective Detail">
+      <div id="objective-detail-root"></div>
     </section>
 
     <!-- ===================================================================
@@ -1035,6 +1043,8 @@
   </footer>
 
   <script src="data/branch-listings.js"></script>
+  <script src="data/objectives-content.js"></script>
+  <script src="data/objective-icons.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
