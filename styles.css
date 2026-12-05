@@ -2557,23 +2557,43 @@ button {
   transition: opacity 0.3s ease;
 }
 
-/* 05 Burqa Unveiling */
-.burqa-revealed,
-.burqa-breeze {
+/* 05 Burqa Fabric Head-Shake */
+.burqa-head-rig {
+  transform-origin: 120px 136px;
+}
+
+.burqa-cloak {
+  transform-origin: 120px 36px;
+}
+
+.burqa-inner-left {
+  transform-origin: 80px 140px;
+}
+
+.burqa-inner-right {
+  transform-origin: 160px 140px;
+}
+
+.burqa-face-veil {
+  transform-origin: 120px 92px;
+}
+
+.burqa-veil-cloth {
+  transform-origin: 120px 62px;
+}
+
+.burqa-vfold {
+  transform-origin: 120px 78px;
+}
+
+.burqa-cloth-fold,
+.burqa-veil-sheen {
   opacity: 0;
+  transition: opacity 0.3s ease;
 }
 
-.burqa-veil-group {
-  transform-origin: 120px 82px;
-  transition: transform 0.55s var(--ease-out-expo), opacity 0.45s ease;
-}
-
-.burqa-hair-left {
-  transform-origin: 108px 56px;
-}
-
-.burqa-hair-right {
-  transform-origin: 132px 56px;
+.burqa-shadow {
+  transform-origin: 120px 146px;
 }
 
 /* 06 Legal Scales */
@@ -3023,87 +3043,172 @@ button {
   50%      { fill: #ffd166; opacity: 1; }
 }
 
-/* === 05. CULTURAL FOUNDATIONS — VEIL LIFTS OFF & LONG HAIR FLICKS OUT === */
-.objective-card:hover .burqa-veil-group,
-.objective-card:focus-visible .burqa-veil-group,
-.obj-hero__emblem:hover .burqa-veil-group,
-.obj-hero__emblem.is-animating .burqa-veil-group {
-  animation: burqaVeilOff 2.8s var(--ease-out-expo) forwards;
+/* === 05. CULTURAL FOUNDATIONS — HOODED FABRIC HEAD-SHAKE (3D PARALLAX + CLOTH INERTIA) === */
+.objective-card:hover .burqa-head-rig,
+.objective-card:focus-visible .burqa-head-rig,
+.obj-hero__emblem:hover .burqa-head-rig,
+.obj-hero__emblem.is-animating .burqa-head-rig {
+  animation: burqaHeadShake 2.4s cubic-bezier(0.42, 0.0, 0.58, 1) infinite;
 }
 
-.objective-card:hover .burqa-revealed,
-.objective-card:focus-visible .burqa-revealed,
-.obj-hero__emblem:hover .burqa-revealed,
-.obj-hero__emblem.is-animating .burqa-revealed {
-  animation: burqaRevealFace 2.8s var(--ease-out-expo) forwards;
+.objective-card:hover .burqa-face-veil,
+.objective-card:focus-visible .burqa-face-veil,
+.obj-hero__emblem:hover .burqa-face-veil,
+.obj-hero__emblem.is-animating .burqa-face-veil {
+  animation: burqaFaceParallax 2.4s cubic-bezier(0.42, 0.0, 0.58, 1) infinite;
 }
 
-.objective-card:hover .burqa-hair-left,
-.objective-card:focus-visible .burqa-hair-left,
-.obj-hero__emblem:hover .burqa-hair-left,
-.obj-hero__emblem.is-animating .burqa-hair-left {
-  animation: burqaHairFlickLeft 2.8s var(--ease-out-expo) forwards;
+.objective-card:hover .burqa-veil-cloth,
+.objective-card:focus-visible .burqa-veil-cloth,
+.obj-hero__emblem:hover .burqa-veil-cloth,
+.obj-hero__emblem.is-animating .burqa-veil-cloth {
+  animation: burqaVeilFabricLag 2.4s ease-in-out infinite;
 }
 
-.objective-card:hover .burqa-hair-right,
-.objective-card:focus-visible .burqa-hair-right,
-.obj-hero__emblem:hover .burqa-hair-right,
-.obj-hero__emblem.is-animating .burqa-hair-right {
-  animation: burqaHairFlickRight 2.8s var(--ease-out-expo) forwards;
+.objective-card:hover .burqa-vfold,
+.objective-card:focus-visible .burqa-vfold,
+.obj-hero__emblem:hover .burqa-vfold,
+.obj-hero__emblem.is-animating .burqa-vfold {
+  animation: burqaVFoldShift 2.4s cubic-bezier(0.42, 0.0, 0.58, 1) infinite;
 }
 
-.objective-card:hover .burqa-aura,
-.objective-card:focus-visible .burqa-aura,
-.obj-hero__emblem:hover .burqa-aura,
-.obj-hero__emblem.is-animating .burqa-aura {
-  animation: burqaAuraIn 1.2s 0.25s ease-out forwards;
+.objective-card:hover .burqa-cloak,
+.objective-card:focus-visible .burqa-cloak,
+.obj-hero__emblem:hover .burqa-cloak,
+.obj-hero__emblem.is-animating .burqa-cloak {
+  animation: burqaCloakSway 2.4s ease-in-out infinite;
 }
 
-.objective-card:hover .burqa-breeze,
-.objective-card:focus-visible .burqa-breeze,
-.obj-hero__emblem:hover .burqa-breeze,
-.obj-hero__emblem.is-animating .burqa-breeze {
-  animation: burqaBreezeSweep 1.3s 0.15s ease-out forwards;
+.objective-card:hover .burqa-inner-left,
+.objective-card:focus-visible .burqa-inner-left,
+.obj-hero__emblem:hover .burqa-inner-left,
+.obj-hero__emblem.is-animating .burqa-inner-left {
+  animation: burqaInnerSwayLeft 2.4s ease-in-out infinite;
 }
 
-@keyframes burqaVeilOff {
-  0%   { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
-  22%  { transform: translate(12px, -8px) rotate(8deg) scale(0.96); opacity: 0.9; }
-  55%  { transform: translate(56px, -14px) rotate(22deg) scale(0.8); opacity: 0; }
-  100% { transform: translate(62px, -16px) rotate(24deg) scale(0.78); opacity: 0; }
+.objective-card:hover .burqa-inner-right,
+.objective-card:focus-visible .burqa-inner-right,
+.obj-hero__emblem:hover .burqa-inner-right,
+.obj-hero__emblem.is-animating .burqa-inner-right {
+  animation: burqaInnerSwayRight 2.4s ease-in-out infinite;
 }
 
-@keyframes burqaRevealFace {
-  0%, 10% { opacity: 0; transform: scale(0.95); }
-  36%     { opacity: 1; transform: scale(1); }
-  100%    { opacity: 1; transform: scale(1); }
+.objective-card:hover .burqa-cloth-fold.f-left,
+.objective-card:focus-visible .burqa-cloth-fold.f-left,
+.obj-hero__emblem:hover .burqa-cloth-fold.f-left,
+.obj-hero__emblem.is-animating .burqa-cloth-fold.f-left {
+  animation: burqaFoldLightLeft 2.4s ease-in-out infinite;
 }
 
-@keyframes burqaHairFlickLeft {
-  0%, 16% { transform: scaleX(0.32) scaleY(0.82) rotate(-26deg); opacity: 0; }
-  40%     { transform: scaleX(1.16) scaleY(1.04) rotate(11deg); opacity: 1; }
-  60%     { transform: scaleX(0.96) scaleY(1) rotate(-4deg); opacity: 1; }
-  80%     { transform: scaleX(1.04) scaleY(1.01) rotate(3deg); opacity: 1; }
-  100%    { transform: scaleX(1) scaleY(1) rotate(0deg); opacity: 1; }
+.objective-card:hover .burqa-cloth-fold.f-right,
+.objective-card:focus-visible .burqa-cloth-fold.f-right,
+.obj-hero__emblem:hover .burqa-cloth-fold.f-right,
+.obj-hero__emblem.is-animating .burqa-cloth-fold.f-right {
+  animation: burqaFoldLightRight 2.4s ease-in-out infinite;
 }
 
-@keyframes burqaHairFlickRight {
-  0%, 16% { transform: scaleX(0.32) scaleY(0.82) rotate(26deg); opacity: 0; }
-  40%     { transform: scaleX(1.16) scaleY(1.04) rotate(-11deg); opacity: 1; }
-  60%     { transform: scaleX(0.96) scaleY(1) rotate(4deg); opacity: 1; }
-  80%     { transform: scaleX(1.04) scaleY(1.01) rotate(-3deg); opacity: 1; }
-  100%    { transform: scaleX(1) scaleY(1) rotate(0deg); opacity: 1; }
+.objective-card:hover .burqa-veil-sheen,
+.objective-card:focus-visible .burqa-veil-sheen,
+.obj-hero__emblem:hover .burqa-veil-sheen,
+.obj-hero__emblem.is-animating .burqa-veil-sheen {
+  opacity: 0.75;
 }
 
-@keyframes burqaAuraIn {
-  from { opacity: 0; transform: scale(0.75); }
-  to   { opacity: 1; transform: scale(1); }
+.objective-card:hover .burqa-shadow,
+.objective-card:focus-visible .burqa-shadow,
+.obj-hero__emblem:hover .burqa-shadow,
+.obj-hero__emblem.is-animating .burqa-shadow {
+  animation: burqaShadowShift 2.4s ease-in-out infinite;
 }
 
-@keyframes burqaBreezeSweep {
-  0%   { opacity: 0; transform: translate(-18px, 12px); }
-  35%  { opacity: 0.9; }
-  100% { opacity: 0; transform: translate(24px, -16px); }
+@keyframes burqaHeadShake {
+  0%   { transform: translateX(0) rotate(0deg); }
+  16%  { transform: translateX(-2.5px) rotate(-4.5deg); }
+  38%  { transform: translateX(2.5px) rotate(4.5deg); }
+  58%  { transform: translateX(-2px) rotate(-3.4deg); }
+  76%  { transform: translateX(1.6px) rotate(2.8deg); }
+  90%, 100% { transform: translateX(0) rotate(0deg); }
+}
+
+@keyframes burqaFaceParallax {
+  0%   { transform: translateX(0) scaleX(1); }
+  16%  { transform: translateX(-9px) scaleX(0.87); }
+  38%  { transform: translateX(9px) scaleX(0.87); }
+  58%  { transform: translateX(-7.2px) scaleX(0.9); }
+  76%  { transform: translateX(5.8px) scaleX(0.93); }
+  90%, 100% { transform: translateX(0) scaleX(1); }
+}
+
+@keyframes burqaVeilFabricLag {
+  0%   { transform: skewX(0deg) rotate(0deg); }
+  12%  { transform: skewX(-4.5deg) rotate(-2deg); }
+  22%  { transform: skewX(6deg) rotate(3deg); }
+  34%  { transform: skewX(5deg) rotate(2.4deg); }
+  45%  { transform: skewX(-6.5deg) rotate(-3.2deg); }
+  56%  { transform: skewX(-4deg) rotate(-1.8deg); }
+  65%  { transform: skewX(5deg) rotate(2.4deg); }
+  78%  { transform: skewX(-3.5deg) rotate(-1.5deg); }
+  92%, 100% { transform: skewX(0deg) rotate(0deg); }
+}
+
+@keyframes burqaVFoldShift {
+  0%   { transform: translateX(0); }
+  16%  { transform: translateX(-2.4px); }
+  38%  { transform: translateX(2.4px); }
+  58%  { transform: translateX(-1.8px); }
+  76%  { transform: translateX(1.4px); }
+  90%, 100% { transform: translateX(0); }
+}
+
+@keyframes burqaCloakSway {
+  0%   { transform: skewX(0deg) scaleX(1); }
+  20%  { transform: skewX(3.8deg) scaleX(1.015); }
+  42%  { transform: skewX(-3.8deg) scaleX(1.015); }
+  62%  { transform: skewX(2.8deg) scaleX(1.01); }
+  80%  { transform: skewX(-2.2deg) scaleX(1.008); }
+  94%, 100% { transform: skewX(0deg) scaleX(1); }
+}
+
+@keyframes burqaInnerSwayLeft {
+  0%   { transform: rotate(0deg); }
+  20%  { transform: rotate(-4.5deg); }
+  42%  { transform: rotate(4.2deg); }
+  62%  { transform: rotate(-3.2deg); }
+  80%  { transform: rotate(2.6deg); }
+  94%, 100% { transform: rotate(0deg); }
+}
+
+@keyframes burqaInnerSwayRight {
+  0%   { transform: rotate(0deg); }
+  20%  { transform: rotate(-4.2deg); }
+  42%  { transform: rotate(4.5deg); }
+  62%  { transform: rotate(-2.8deg); }
+  80%  { transform: rotate(3.2deg); }
+  94%, 100% { transform: rotate(0deg); }
+}
+
+@keyframes burqaFoldLightLeft {
+  0%, 100% { opacity: 0.12; transform: translateX(0); }
+  18%      { opacity: 0.78; transform: translateX(-3px); }
+  40%      { opacity: 0.1; transform: translateX(2px); }
+  60%      { opacity: 0.65; transform: translateX(-2px); }
+  78%      { opacity: 0.12; transform: translateX(1.5px); }
+}
+
+@keyframes burqaFoldLightRight {
+  0%, 100% { opacity: 0.12; transform: translateX(0); }
+  18%      { opacity: 0.1; transform: translateX(-2px); }
+  40%      { opacity: 0.78; transform: translateX(3px); }
+  60%      { opacity: 0.12; transform: translateX(-1.5px); }
+  78%      { opacity: 0.65; transform: translateX(2px); }
+}
+
+@keyframes burqaShadowShift {
+  0%, 90%, 100% { transform: translateX(0); }
+  16%           { transform: translateX(-3px); }
+  38%           { transform: translateX(3px); }
+  58%           { transform: translateX(-2px); }
+  76%           { transform: translateX(2px); }
 }
 
 /* === 06. MAKE BRITAIN SAFE AGAIN — SCALES MOVING AS THEY BALANCE === */
@@ -3751,41 +3856,6 @@ button {
    TOUCH / PHONE AUTO-PLAY: RUN ALL 10 OBJECTIVE ANIMATIONS ON PAGE LOAD
    Desktop devices with a fine hover cursor remain strictly hover-activated.
    ========================================================================== */
-@keyframes burqaVeilOffLoop {
-  0%, 10%  { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
-  22%      { transform: translate(12px, -8px) rotate(8deg) scale(0.96); opacity: 0.9; }
-  40%, 84% { transform: translate(60px, -16px) rotate(24deg) scale(0.78); opacity: 0; }
-  94%, 100%{ transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
-}
-
-@keyframes burqaRevealFaceLoop {
-  0%, 14%  { opacity: 0; transform: scale(0.95); }
-  30%, 82% { opacity: 1; transform: scale(1); }
-  92%, 100%{ opacity: 0; transform: scale(0.95); }
-}
-
-@keyframes burqaHairFlickLeftLoop {
-  0%, 18%  { transform: scaleX(0.32) scaleY(0.82) rotate(-26deg); opacity: 0; }
-  36%      { transform: scaleX(1.16) scaleY(1.04) rotate(11deg); opacity: 1; }
-  50%      { transform: scaleX(0.96) scaleY(1) rotate(-4deg); opacity: 1; }
-  64%, 82% { transform: scaleX(1) scaleY(1) rotate(0deg); opacity: 1; }
-  92%, 100%{ transform: scaleX(0.32) scaleY(0.82) rotate(-26deg); opacity: 0; }
-}
-
-@keyframes burqaHairFlickRightLoop {
-  0%, 18%  { transform: scaleX(0.32) scaleY(0.82) rotate(26deg); opacity: 0; }
-  36%      { transform: scaleX(1.16) scaleY(1.04) rotate(-11deg); opacity: 1; }
-  50%      { transform: scaleX(0.96) scaleY(1) rotate(4deg); opacity: 1; }
-  64%, 82% { transform: scaleX(1) scaleY(1) rotate(0deg); opacity: 1; }
-  92%, 100%{ transform: scaleX(0.32) scaleY(0.82) rotate(26deg); opacity: 0; }
-}
-
-@keyframes burqaBreezeSweepLoop {
-  0%, 16%  { opacity: 0; transform: translate(-18px, 12px); }
-  28%      { opacity: 0.9; }
-  46%, 100%{ opacity: 0; transform: translate(24px, -16px); }
-}
-
 @media (hover: none), (pointer: coarse) {
   .objective-card .objective-stage__grid { opacity: 0.85; }
   .objective-card .objective-stage__corners span { border-color: rgba(207, 23, 33, 0.55); }
@@ -3826,12 +3896,18 @@ button {
   .objective-card .infra-energy-bar { opacity: 1; animation: infraPowerPulse 1.4s ease-in-out infinite alternate; }
   .objective-card .infra-win { animation: infraWinPulse 1.8s ease-in-out infinite; }
 
-  /* 05 Burqa Unveiling (loops gracefully on touch so it plays whenever scrolled into view) */
-  .objective-card .burqa-veil-group { animation: burqaVeilOffLoop 4.6s var(--ease-out-expo) infinite; }
-  .objective-card .burqa-revealed { animation: burqaRevealFaceLoop 4.6s var(--ease-out-expo) infinite; }
-  .objective-card .burqa-hair-left { animation: burqaHairFlickLeftLoop 4.6s var(--ease-out-expo) infinite; }
-  .objective-card .burqa-hair-right { animation: burqaHairFlickRightLoop 4.6s var(--ease-out-expo) infinite; }
-  .objective-card .burqa-breeze { animation: burqaBreezeSweepLoop 4.6s ease-out infinite; }
+  /* 05 Burqa Fabric Head-Shake */
+  .objective-card .burqa-head-rig { animation: burqaHeadShake 2.4s cubic-bezier(0.42, 0.0, 0.58, 1) infinite; }
+  .objective-card .burqa-cloak { animation: burqaCloakSway 2.4s ease-in-out infinite; }
+  .objective-card .burqa-face-veil { animation: burqaFaceParallax 2.4s cubic-bezier(0.42, 0.0, 0.58, 1) infinite; }
+  .objective-card .burqa-veil-cloth { animation: burqaVeilFabricLag 2.4s ease-in-out infinite; }
+  .objective-card .burqa-vfold { animation: burqaVFoldShift 2.4s cubic-bezier(0.42, 0.0, 0.58, 1) infinite; }
+  .objective-card .burqa-inner-left { animation: burqaInnerSwayLeft 2.4s ease-in-out infinite; }
+  .objective-card .burqa-inner-right { animation: burqaInnerSwayRight 2.4s ease-in-out infinite; }
+  .objective-card .burqa-cloth-fold.f-left { animation: burqaFoldLightLeft 2.4s ease-in-out infinite; }
+  .objective-card .burqa-cloth-fold.f-right { animation: burqaFoldLightRight 2.4s ease-in-out infinite; }
+  .objective-card .burqa-veil-sheen { opacity: 0.75; }
+  .objective-card .burqa-shadow { animation: burqaShadowShift 2.4s ease-in-out infinite; }
 
   /* 06 Legal Scales */
   .objective-card .leg-beam { animation: scalesBalance 2.6s ease-in-out infinite; }

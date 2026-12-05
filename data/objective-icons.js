@@ -248,58 +248,51 @@ window.OBJECTIVE_SVGS = {
   `,
 
   /* ------------------------------------------------------------------------
-     05. RESTORE SOCIAL & CULTURAL FOUNDATIONS — Veil lifts cleanly off the
-     woman and her long flowing hair flicks out gracefully
+     05. RESTORE SOCIAL & CULTURAL FOUNDATIONS — Hooded woman shaking her
+     head with 3D cylindrical parallax and secondary draped-fabric inertia
      ------------------------------------------------------------------------ */
   burqa: `
-    <svg class="obj-svg obj-svg--burqa" viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Unveiling woman with flowing hair">
-      <!-- LAYER 1: Unveiled Woman + Long Flowing Hair (emerges & flicks out on hover!) -->
-      <g class="burqa-revealed">
-        <!-- Long flowing hair strands that flick out gracefully to left & right -->
-        <g class="burqa-hair-left" fill="none" stroke="#ffffff" stroke-linecap="round">
-          <path d="M106 54 C92 60 88 80 76 96 C66 109 56 112 48 107" stroke-width="4.2"/>
-          <path d="M104 64 C93 74 90 95 79 112 C71 124 60 128 52 124" stroke-width="3.4"/>
-          <path d="M107 76 C99 90 96 108 87 124 C81 134 73 139 66 138" stroke-width="2.6" stroke-opacity="0.85"/>
+    <svg class="obj-svg obj-svg--burqa" viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hooded figure shaking head">
+      <defs>
+        <!-- Clip inner face veil cleanly to the turning hood interior for realistic 3D wrap -->
+        <clipPath id="burqaHoodClip">
+          <path d="M95 62 C95 41 106 31 120 31 C134 31 145 41 145 62 C145 81 159 95 160 119 L160 140 L80 140 L80 119 C81 95 95 81 95 62 Z"/>
+        </clipPath>
+      </defs>
+
+      <!-- Grounded shoulder shadow subtle anchor -->
+      <ellipse class="burqa-shadow" cx="120" cy="146" rx="42" ry="4.2" fill="rgba(0,0,0,0.34)"/>
+
+      <!-- Primary Articulated Hood & Head Rig (pivots smoothly around lower neck/shoulders) -->
+      <g class="burqa-head-rig" stroke="#ffffff" stroke-width="4.4" stroke-linejoin="round" stroke-linecap="round">
+        <!-- Outer Draped Cloak Body (unified seamless silhouette that flexes with soft cloth sway) -->
+        <g class="burqa-cloak">
+          <path d="M95 62 C95 41 106 31 120 31 C134 31 145 41 145 62 C145 81 159 95 160 119 L160 140 L80 140 L80 119 C81 95 95 81 95 62 Z" fill="#051e40"/>
+          <!-- Inner Shoulder Fabric Folds (anchored cleanly to bottom hem corners) -->
+          <path class="burqa-inner-left" d="M104 92 C101 112 91 128 80 140" fill="none"/>
+          <path class="burqa-inner-right" d="M136 92 C139 112 149 128 160 140" fill="none"/>
+
+          <!-- Interior Face-Veil Layer (clipped to the live swaying hood contour for seamless 3D wrap) -->
+          <g clip-path="url(#burqaHoodClip)">
+            <!-- Subtle woven cloth highlight folds that catch light during the turn -->
+            <path class="burqa-cloth-fold f-left" d="M97 74 C94 94 89 112 85 130" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>
+            <path class="burqa-cloth-fold f-right" d="M143 74 C146 94 151 112 155 130" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>
+
+            <!-- Brow Band -->
+            <line class="burqa-brow" x1="88" y1="62" x2="152" y2="62"/>
+
+            <!-- Niqab Face Veil Panel (3D parallax shift + trailing cloth hem inertia!) -->
+            <g class="burqa-face-veil">
+              <g class="burqa-veil-cloth">
+                <path d="M104 62 V114 C104 119 108 122 113 122 H127 C132 122 136 119 136 114 V62 Z" fill="#051e40"/>
+                <!-- V-shaped eye-slit bridge fold (extra parallax depth) -->
+                <path class="burqa-vfold" d="M104 75 L120 81 L136 75" fill="none"/>
+                <!-- Subtle vertical fabric crease inside the veil -->
+                <line class="burqa-veil-sheen" x1="120" y1="84" x2="120" y2="114" stroke="rgba(255,255,255,0.24)" stroke-width="1.8"/>
+              </g>
+            </g>
+          </g>
         </g>
-        <g class="burqa-hair-right" fill="none" stroke="#ffffff" stroke-linecap="round">
-          <path d="M134 54 C148 60 153 80 166 95 C177 108 188 110 196 103" stroke-width="4.2"/>
-          <path d="M136 64 C148 74 152 94 164 110 C173 122 185 125 194 119" stroke-width="3.4"/>
-          <path d="M133 76 C142 90 146 108 156 123 C163 133 172 137 180 135" stroke-width="2.6" stroke-opacity="0.85"/>
-        </g>
-
-        <!-- Poised head, crown hair wave, neck & shoulders -->
-        <path d="M103 63 C103 48 111 40 120 40 C129 40 137 48 137 63" fill="none" stroke="#ffffff" stroke-width="4.2" stroke-linecap="round"/>
-        <!-- Soft hair parting wave across forehead -->
-        <path d="M104 61 C111 58 117 53 122 47 C127 54 132 58 136 61" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-        <!-- Face oval -->
-        <path d="M105 63 C105 79 111 89 120 91 C129 89 135 79 135 63" fill="none" stroke="#ffffff" stroke-width="3.8" stroke-linecap="round"/>
-        <!-- Subtle serene facial features -->
-        <path d="M111 69 Q114 67 117 69" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
-        <path d="M123 69 Q126 67 129 69" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
-        <path d="M115 80 Q120 84 125 80" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
-        <!-- Neck & shoulders -->
-        <path d="M114 90 V101 C102 104 92 114 89 134 H151 C148 114 138 104 126 101 V90" fill="none" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-      </g>
-
-      <!-- LAYER 2: Official Burqa / Niqab Veil (idle state; lifts & blows away cleanly on hover) -->
-      <g class="burqa-veil-group" fill="#051e40" stroke="#ffffff" stroke-width="4.4" stroke-linejoin="round" stroke-linecap="round">
-        <!-- Outer headscarf / cloak matching official burqa.png exactly -->
-        <path d="M95 62 C95 41 106 31 120 31 C134 31 145 41 145 62 C145 81 159 95 160 119 L160 140 L80 140 L80 119 C81 95 95 81 95 62 Z"/>
-        <!-- Horizontal brow band -->
-        <line x1="95" y1="62" x2="145" y2="62"/>
-        <!-- Inner shoulder drape curves -->
-        <path d="M104 92 C101 112 91 128 80 140" fill="none"/>
-        <path d="M136 92 C139 112 149 128 160 140" fill="none"/>
-        <!-- Niqab face veil panel -->
-        <path d="M104 62 V114 C104 119 108 122 113 122 H127 C132 122 136 119 136 114 V62"/>
-        <!-- V-shaped eye-slit fold -->
-        <path d="M104 75 L120 81 L136 75" fill="none"/>
-      </g>
-
-      <!-- Subtle breeze ribbons accompanying the unveiling -->
-      <g class="burqa-breeze" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="2" stroke-linecap="round">
-        <path d="M158 56 C174 52 186 44 198 34"/>
-        <path d="M168 74 C182 70 194 64 206 56"/>
       </g>
     </svg>
   `,
