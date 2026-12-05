@@ -3747,6 +3747,127 @@ button {
   }
 }
 
+/* ==========================================================================
+   TOUCH / PHONE AUTO-PLAY: RUN ALL 10 OBJECTIVE ANIMATIONS ON PAGE LOAD
+   Desktop devices with a fine hover cursor remain strictly hover-activated.
+   ========================================================================== */
+@keyframes burqaVeilOffLoop {
+  0%, 10%  { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+  22%      { transform: translate(12px, -8px) rotate(8deg) scale(0.96); opacity: 0.9; }
+  40%, 84% { transform: translate(60px, -16px) rotate(24deg) scale(0.78); opacity: 0; }
+  94%, 100%{ transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+}
+
+@keyframes burqaRevealFaceLoop {
+  0%, 14%  { opacity: 0; transform: scale(0.95); }
+  30%, 82% { opacity: 1; transform: scale(1); }
+  92%, 100%{ opacity: 0; transform: scale(0.95); }
+}
+
+@keyframes burqaHairFlickLeftLoop {
+  0%, 18%  { transform: scaleX(0.32) scaleY(0.82) rotate(-26deg); opacity: 0; }
+  36%      { transform: scaleX(1.16) scaleY(1.04) rotate(11deg); opacity: 1; }
+  50%      { transform: scaleX(0.96) scaleY(1) rotate(-4deg); opacity: 1; }
+  64%, 82% { transform: scaleX(1) scaleY(1) rotate(0deg); opacity: 1; }
+  92%, 100%{ transform: scaleX(0.32) scaleY(0.82) rotate(-26deg); opacity: 0; }
+}
+
+@keyframes burqaHairFlickRightLoop {
+  0%, 18%  { transform: scaleX(0.32) scaleY(0.82) rotate(26deg); opacity: 0; }
+  36%      { transform: scaleX(1.16) scaleY(1.04) rotate(-11deg); opacity: 1; }
+  50%      { transform: scaleX(0.96) scaleY(1) rotate(4deg); opacity: 1; }
+  64%, 82% { transform: scaleX(1) scaleY(1) rotate(0deg); opacity: 1; }
+  92%, 100%{ transform: scaleX(0.32) scaleY(0.82) rotate(26deg); opacity: 0; }
+}
+
+@keyframes burqaBreezeSweepLoop {
+  0%, 16%  { opacity: 0; transform: translate(-18px, 12px); }
+  28%      { opacity: 0.9; }
+  46%, 100%{ opacity: 0; transform: translate(24px, -16px); }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .objective-card .objective-stage__grid { opacity: 0.85; }
+  .objective-card .objective-stage__corners span { border-color: rgba(207, 23, 33, 0.55); }
+
+  /* 01 Deport */
+  .objective-card .dep-plane { animation: depPlaneFly 2.2s ease-in-out infinite; }
+  .objective-card .dep-clouds-back { opacity: 1; animation: depCloudsBack 2.4s linear infinite; }
+  .objective-card .dep-clouds-front { opacity: 1; animation: depCloudsFront 1.5s linear infinite; }
+  .objective-card .dep-streaks { opacity: 1; }
+  .objective-card .dep-streak { animation: depStreakFly 0.85s linear infinite; }
+  .objective-card .dep-contrails { opacity: 1; }
+  .objective-card .dep-trail { stroke-dasharray: 28 10 14 8; animation: depContrailStream 0.7s linear infinite; }
+
+  /* 02 Economy */
+  .objective-card .econ-grid,
+  .objective-card .econ-bar-glow { opacity: 1; }
+  .objective-card .econ-bar-1 { animation: econBarPop 2.4s var(--ease-out-expo) infinite; }
+  .objective-card .econ-bar-2 { animation: econBarPop2 2.4s var(--ease-out-expo) infinite; }
+  .objective-card .econ-bar-3 { animation: econBarPop3 2.4s var(--ease-out-expo) infinite; }
+  .objective-card .econ-bar-4 { animation: econBarPop4 2.4s var(--ease-out-expo) infinite; }
+  .objective-card .econ-arrow-line { animation: econArrowDraw 2.4s ease-out infinite; }
+  .objective-card .econ-arrow-shadow { opacity: 0.85; animation: econArrowDraw 2.4s ease-out infinite; }
+  .objective-card .econ-arrow-head { animation: econArrowHead 2.4s ease-out infinite; }
+  .objective-card .econ-node.n1 { animation: econNode1 2.4s ease-out infinite; }
+  .objective-card .econ-node.n2 { animation: econNode2 2.4s ease-out infinite; }
+  .objective-card .econ-node.n3 { animation: econNode3 2.4s ease-out infinite; }
+
+  /* 03 Foreign */
+  .objective-card .for-aura,
+  .objective-card .for-meridian { opacity: 1; }
+  .objective-card .for-plane-orbit { animation: forPlaneOrbit 2.8s linear infinite; }
+  .objective-card .for-orbit-ring { animation: forOrbitDash 2.8s linear infinite; }
+  .objective-card .for-orbit-glow { opacity: 0.95; animation: forGlowChase 2.8s linear infinite; }
+
+  /* 04 Infrastructure */
+  .objective-card .infra-cog-rotor { animation: infraCogSpin 3.6s linear infinite; }
+  .objective-card .infra-spokes { opacity: 1; }
+  .objective-card .infra-energy-bar { opacity: 1; animation: infraPowerPulse 1.4s ease-in-out infinite alternate; }
+  .objective-card .infra-win { animation: infraWinPulse 1.8s ease-in-out infinite; }
+
+  /* 05 Burqa Unveiling (loops gracefully on touch so it plays whenever scrolled into view) */
+  .objective-card .burqa-veil-group { animation: burqaVeilOffLoop 4.6s var(--ease-out-expo) infinite; }
+  .objective-card .burqa-revealed { animation: burqaRevealFaceLoop 4.6s var(--ease-out-expo) infinite; }
+  .objective-card .burqa-hair-left { animation: burqaHairFlickLeftLoop 4.6s var(--ease-out-expo) infinite; }
+  .objective-card .burqa-hair-right { animation: burqaHairFlickRightLoop 4.6s var(--ease-out-expo) infinite; }
+  .objective-card .burqa-breeze { animation: burqaBreezeSweepLoop 4.6s ease-out infinite; }
+
+  /* 06 Legal Scales */
+  .objective-card .leg-beam { animation: scalesBalance 2.6s ease-in-out infinite; }
+  .objective-card .leg-pan-left,
+  .objective-card .leg-pan-right { animation: scalesCounterHang 2.6s ease-in-out infinite; }
+  .objective-card .leg-spark { animation: scalesEquilibriumSpark 2.6s ease-out infinite; }
+
+  /* 07 NHS Pulseometer */
+  .objective-card .nhs-monitor-grid,
+  .objective-card .nhs-ecg-layer { opacity: 1; }
+  .objective-card .nhs-badge { animation: nhsHeartbeatThump 1.55s ease-in-out infinite; }
+  .objective-card .nhs-ecg-glow,
+  .objective-card .nhs-ecg-core { animation: nhsEcgSweep 1.55s linear infinite; }
+  .objective-card .nhs-ecg-tip { animation: nhsEcgTipSweep 1.55s linear infinite; }
+
+  /* 08 Civil Liberties Gavel */
+  .objective-card .gav-hammer { animation: gavelStrike 1.75s cubic-bezier(0.32, 0.02, 0.24, 1) infinite; }
+  .objective-card .gav-block { animation: gavelBlockRecoil 1.75s ease-out infinite; }
+  .objective-card .gav-ring.r1 { animation: gavelShockwave 1.75s ease-out infinite; }
+  .objective-card .gav-ring.r2 { animation: gavelShockwaveOuter 1.75s ease-out infinite; }
+  .objective-card .gav-spark { animation: gavelSparks 1.75s ease-out infinite; }
+
+  /* 09 Education Mortarboard */
+  .objective-card .edu-cap { animation: mortarThrow 1.9s cubic-bezier(0.22, 0.78, 0.34, 1) infinite; }
+  .objective-card .edu-shadow { animation: mortarShadow 1.9s ease-in-out infinite; }
+  .objective-card .edu-tassel-drop { animation: mortarTasselWhip 1.9s ease-in-out infinite; }
+  .objective-card .edu-star { animation: mortarStars 1.9s ease-out infinite; }
+
+  /* 10 Elections Ballot */
+  .objective-card .elec-paper { animation: ballotPostPaper 2.35s var(--ease-out-expo) infinite; }
+  .objective-card .elec-hand { animation: ballotPostHand 2.35s var(--ease-out-expo) infinite; }
+  .objective-card .elec-box { animation: ballotBoxConfirm 2.35s ease-out infinite; }
+  .objective-card .elec-slot-flash { animation: ballotSlotGlow 2.35s ease-out infinite; }
+  .objective-card .elec-check { animation: ballotCheckDraw 2.35s ease-out infinite; }
+}
+
 /* Accessibility: Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   .obj-svg *,
