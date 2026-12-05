@@ -13,19 +13,15 @@ window.OBJECTIVE_SVGS = {
     <svg class="obj-svg obj-svg--deport" viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aircraft in flight">
       <defs>
         <linearGradient id="deportTrail" x1="100%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92"/>
-          <stop offset="45%" stop-color="#cf1721" stop-opacity="0.55"/>
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72"/>
+          <stop offset="55%" stop-color="#ffffff" stop-opacity="0.28"/>
           <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
         </linearGradient>
         <linearGradient id="deportWind" x1="100%" y1="0%" x2="0%" y2="0%">
           <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
-          <stop offset="50%" stop-color="#ffffff" stop-opacity="0.55"/>
+          <stop offset="50%" stop-color="#ffffff" stop-opacity="0.5"/>
           <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
         </linearGradient>
-        <filter id="deportGlow" x="-30%" y="-30%" width="160%" height="160%">
-          <feGaussianBlur stdDeviation="2.5" result="blur"/>
-          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-        </filter>
         <clipPath id="deportFrame"><rect x="0" y="0" width="240" height="180"/></clipPath>
       </defs>
 
@@ -94,13 +90,11 @@ window.OBJECTIVE_SVGS = {
               <ellipse cx="134" cy="88" rx="3.4" ry="5.6" fill="#051e40" stroke="#ffffff" stroke-width="1.4"/>
               <path d="M125 83 L134 82.4 L134 93.6 L125 93 Z" fill="#ffffff"/>
               <ellipse cx="134" cy="88" rx="2.6" ry="4.5" fill="#051e40"/>
-              <ellipse class="dep-afterburner" cx="123" cy="88" rx="5" ry="2.6" fill="#cf1721" filter="url(#deportGlow)"/>
             </g>
             <!-- Engine nacelle 2 (lower near wing) -->
             <g class="dep-engine">
               <path d="M141 104 L154 103.5 L154 114.5 L141 114 Z" fill="#ffffff"/>
               <ellipse cx="154" cy="109" rx="3.2" ry="5.5" fill="#051e40" stroke="#ffffff" stroke-width="1.4"/>
-              <ellipse class="dep-afterburner" cx="139" cy="109" rx="5.5" ry="2.8" fill="#cf1721" filter="url(#deportGlow)"/>
             </g>
           </g>
         </g>
@@ -221,12 +215,11 @@ window.OBJECTIVE_SVGS = {
         </g>
       </g>
 
-      <!-- Orbiting Aircraft (orbits smoothly around center 116,84 at radius 54) -->
+      <!-- Orbiting Aircraft (nose tangent along circular dotted flight path, orbiting CCW around 116,84) -->
       <g class="for-plane-orbit">
-        <g class="for-plane" transform="translate(154, 122) rotate(-52)">
+        <g class="for-plane" transform="translate(154, 122) rotate(45)">
           <!-- Crisp white outline aircraft matching official icon -->
           <path d="M0 -21 C2.2 -21 3.8 -18 3.8 -13 L3.8 -4 L21 5.5 L21 10.5 L3.8 5 L3.8 14 L10.5 18.5 L10.5 22 L0 19 L-10.5 22 L-10.5 18.5 L-3.8 14 L-3.8 5 L-21 10.5 L-21 5.5 L-3.8 -4 L-3.8 -13 C-3.8 -18 -2.2 -21 0 -21 Z" fill="#051e40" stroke="#ffffff" stroke-width="3.6" stroke-linejoin="round"/>
-          <circle class="for-plane-beacon" cx="0" cy="-16" r="2.2" fill="#cf1721"/>
         </g>
       </g>
     </svg>
@@ -308,16 +301,6 @@ window.OBJECTIVE_SVGS = {
      ------------------------------------------------------------------------ */
   burqa: `
     <svg class="obj-svg obj-svg--burqa" viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Unveiling woman with flowing hair">
-      <defs>
-        <filter id="hairGlow" x="-30%" y="-30%" width="160%" height="160%">
-          <feGaussianBlur stdDeviation="2" result="blur"/>
-          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-        </filter>
-      </defs>
-
-      <!-- Subtle warm golden-crimson liberation glow behind figure on hover -->
-      <circle class="burqa-aura" cx="120" cy="86" r="48" fill="rgba(207,23,33,0.18)" filter="url(#hairGlow)"/>
-
       <!-- LAYER 1: Unveiled Woman + Long Flowing Hair (emerges & flicks out on hover!) -->
       <g class="burqa-revealed">
         <!-- Long flowing hair strands that flick out gracefully to left & right -->
@@ -520,11 +503,8 @@ window.OBJECTIVE_SVGS = {
         </filter>
       </defs>
 
-      <!-- Upward celebration motion trails & star glints -->
+      <!-- Celebratory star glints -->
       <g class="edu-celebration" fill="none" stroke-linecap="round">
-        <path class="edu-arc a1" d="M68 144 C64 126 66 108 74 92" stroke="rgba(255,255,255,0.45)" stroke-width="2.4" stroke-dasharray="4 6"/>
-        <path class="edu-arc a2" d="M172 144 C176 126 174 108 166 92" stroke="rgba(255,255,255,0.45)" stroke-width="2.4" stroke-dasharray="4 6"/>
-        <!-- Sparkle stars -->
         <path class="edu-star s1" d="M62 56 L64.5 62.5 L71 65 L64.5 67.5 L62 74 L59.5 67.5 L53 65 L59.5 62.5 Z" fill="#ffffff" filter="url(#eduGlow)"/>
         <path class="edu-star s2" d="M178 48 L180 53 L185 55 L180 57 L178 62 L176 57 L171 55 L176 53 Z" fill="#cf1721" filter="url(#eduGlow)"/>
         <path class="edu-star s3" d="M120 26 L121.8 30.2 L126 32 L121.8 33.8 L120 38 L118.2 33.8 L114 32 L118.2 30.2 Z" fill="#ffffff"/>

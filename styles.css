@@ -119,13 +119,13 @@ button {
 .union-backdrop::after {
   content: "";
   position: absolute;
-  inset: -12%;
+  inset: 0;
   pointer-events: none;
-  opacity: 0.12;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30'%3E%3CclipPath id='s'%3E%3Cpath d='M0,0 v30 h60 v-30 z'/%3E%3C/clipPath%3E%3CclipPath id='t'%3E%3Cpath d='M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23s)'%3E%3Cpath d='M0,0 v30 h60 v-30 z' fill='%23012169'/%3E%3Cpath d='M0,0 L60,30 M60,0 L0,30' stroke='%23ffffff' stroke-width='6'/%3E%3Cpath d='M0,0 L60,30 M60,0 L0,30' clip-path='url(%23t)' stroke='%23C8102E' stroke-width='4'/%3E%3Cpath d='M30,0 v30 M0,15 h60' stroke='%23ffffff' stroke-width='10'/%3E%3Cpath d='M30,0 v30 M0,15 h60' stroke='%23C8102E' stroke-width='6'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: cover;
-  background-position: 62% 48%;
-  transform: rotate(-8deg) scale(1.12);
+  opacity: 0.14;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 60' preserveAspectRatio='none'%3E%3CclipPath id='s'%3E%3Cpath d='M0,0 v60 h120 v-60 z'/%3E%3C/clipPath%3E%3CclipPath id='t'%3E%3Cpath d='M60,30 h60 v30 z v30 h-60 z h-60 v-30 z v-30 h60 z'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23s)'%3E%3Cpath d='M0,0 L120,60 M120,0 L0,60' stroke='%23ffffff' stroke-width='10'/%3E%3Cpath d='M0,0 L120,60 M120,0 L0,60' clip-path='url(%23t)' stroke='%23e6192e' stroke-width='6.5'/%3E%3Cpath d='M60,0 v60 M0,30 h120' stroke='%23ffffff' stroke-width='16'/%3E%3Cpath d='M60,0 v60 M0,30 h120' stroke='%23e6192e' stroke-width='10'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
   z-index: 0;
 }
 
@@ -2492,8 +2492,7 @@ button {
 .dep-clouds-back,
 .dep-clouds-front,
 .dep-streaks,
-.dep-contrails,
-.dep-afterburner {
+.dep-contrails {
   opacity: 0;
   transition: opacity 0.35s ease;
 }
@@ -2555,7 +2554,6 @@ button {
 }
 
 /* 05 Burqa Unveiling */
-.burqa-aura,
 .burqa-revealed,
 .burqa-breeze {
   opacity: 0;
@@ -2642,7 +2640,6 @@ button {
   transform-origin: 82px 115px;
 }
 
-.edu-arc,
 .edu-star {
   opacity: 0;
 }
