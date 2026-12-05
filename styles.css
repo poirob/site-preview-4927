@@ -119,13 +119,17 @@ button {
 .union-backdrop::after {
   content: "";
   position: absolute;
-  inset: 0;
+  top: min(-44px, -8.5vw);
+  bottom: min(-44px, -8.5vw);
+  left: -10%;
+  right: -10%;
   pointer-events: none;
   opacity: 0.14;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 60' preserveAspectRatio='none'%3E%3CclipPath id='s'%3E%3Cpath d='M0,0 v60 h120 v-60 z'/%3E%3C/clipPath%3E%3CclipPath id='t'%3E%3Cpath d='M60,30 h60 v30 z v30 h-60 z h-60 v-30 z v-30 h60 z'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23s)'%3E%3Cpath d='M0,0 L120,60 M120,0 L0,60' stroke='%23ffffff' stroke-width='10'/%3E%3Cpath d='M0,0 L120,60 M120,0 L0,60' clip-path='url(%23t)' stroke='%23e6192e' stroke-width='6.5'/%3E%3Cpath d='M60,0 v60 M0,30 h120' stroke='%23ffffff' stroke-width='16'/%3E%3Cpath d='M60,0 v60 M0,30 h120' stroke='%23e6192e' stroke-width='10'/%3E%3C/g%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 60' preserveAspectRatio='none'%3E%3CclipPath id='s'%3E%3Cpath d='M0,0 v60 h120 v-60 z'/%3E%3C/clipPath%3E%3CclipPath id='t'%3E%3Cpath d='M60,30 h60 v30 z v30 h-60 z h-60 v-30 z v-30 h60 z'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23s)'%3E%3Cpath d='M0,0 L120,60 M120,0 L0,60' stroke='%23ffffff' stroke-width='9'/%3E%3Cpath d='M0,0 L120,60 M120,0 L0,60' clip-path='url(%23t)' stroke='%23e6192e' stroke-width='5.8'/%3E%3Cpath d='M60,0 v60 M0,30 h120' stroke='%23ffffff' stroke-width='14'/%3E%3Cpath d='M60,0 v60 M0,30 h120' stroke='%23e6192e' stroke-width='9'/%3E%3C/g%3E%3C/svg%3E");
   background-size: 100% 100%;
   background-position: center;
   background-repeat: no-repeat;
+  transform: rotate(-6deg);
   z-index: 0;
 }
 
