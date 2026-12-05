@@ -42,61 +42,13 @@ window.OBJECTIVE_SVGS = {
 
         <!-- Jet contrails streaming behind engines -->
         <g class="dep-contrails" fill="none" stroke-linecap="round">
-          <path class="dep-trail t1" d="M120 90 L14 122" stroke="url(#deportTrail)" stroke-width="3.2"/>
-          <path class="dep-trail t2" d="M142 108 L36 140" stroke="url(#deportTrail)" stroke-width="3.2"/>
+          <path class="dep-trail t1" d="M118 88 L12 124" stroke="url(#deportTrail)" stroke-width="2.8"/>
+          <path class="dep-trail t2" d="M148 106 L42 142" stroke="url(#deportTrail)" stroke-width="2.8"/>
         </g>
 
-        <!-- Official Jetliner Silhouette (climbing left-to-right) -->
+        <!-- Exact Official Restore Britain Jetliner Silhouette -->
         <g class="dep-plane">
-          <g transform="translate(120, 92) rotate(-17) translate(-120, -92)">
-            <!-- Upper far wing -->
-            <path d="M126 83 L76 47 L89 45 L146 79 Z" fill="#e8eef7"/>
-            <path d="M97 64 L92 67 L95 69 L101 66 Z M110 73 L105 76 L108 78 L114 75 Z" fill="#dbe4f2"/>
-            <!-- Tail horizontal stabilizer -->
-            <path d="M62 92 L41 85 L47 81 L70 87 Z" fill="#eef3fa"/>
-            <!-- Vertical tail fin -->
-            <path d="M60 88 L50 56 L59 54 L80 84 Z" fill="#ffffff"/>
-            <!-- Fuselage body -->
-            <path d="M56 91 C56 85 72 82 106 82 L168 82 C184 82 195 86 196 92 C197 97 187 101 171 101 L104 101 C78 101 64 98 58 95 L56 91 Z" fill="#ffffff"/>
-            <!-- Tail cone fairing -->
-            <path d="M64 96 L70 103 L75 102 L72 97 Z" fill="#ffffff"/>
-            <!-- Cockpit windshield -->
-            <path d="M180 85.5 L189 86.2 C190.5 87.3 190.8 88.2 189.2 88.8 L180.5 88.4 Z" fill="#051e40"/>
-            <!-- Cabin windows row -->
-            <g fill="#051e40">
-              <circle cx="171" cy="88.5" r="1.35"/>
-              <circle cx="165.5" cy="88.5" r="1.35"/>
-              <circle cx="160" cy="88.5" r="1.35"/>
-              <circle cx="154.5" cy="88.5" r="1.35"/>
-              <circle cx="149" cy="88.5" r="1.35"/>
-              <circle cx="143.5" cy="88.5" r="1.35"/>
-              <circle cx="138" cy="88.5" r="1.35"/>
-              <circle cx="132.5" cy="88.5" r="1.35"/>
-              <circle cx="127" cy="88.5" r="1.35"/>
-              <circle cx="121.5" cy="88.5" r="1.35"/>
-              <circle cx="116" cy="88.5" r="1.35"/>
-              <circle cx="101" cy="88.5" r="1.25"/>
-              <circle cx="96" cy="88.5" r="1.25"/>
-              <circle cx="91" cy="88.5" r="1.25"/>
-              <circle cx="86" cy="88.5" r="1.25"/>
-              <circle cx="81" cy="88.5" r="1.25"/>
-            </g>
-            <!-- Near lower wing -->
-            <path d="M112 95 L138 124 L147 122 L141 96 Z" fill="#ffffff"/>
-            <!-- Wing flap canoes -->
-            <path d="M123 108 L119 112 L123 114 L127 110 Z M131 116 L127 120 L131 122 L135 118 Z" fill="#eef3fa"/>
-            <!-- Engine nacelle 1 (upper/mid) -->
-            <g class="dep-engine">
-              <ellipse cx="134" cy="88" rx="3.4" ry="5.6" fill="#051e40" stroke="#ffffff" stroke-width="1.4"/>
-              <path d="M125 83 L134 82.4 L134 93.6 L125 93 Z" fill="#ffffff"/>
-              <ellipse cx="134" cy="88" rx="2.6" ry="4.5" fill="#051e40"/>
-            </g>
-            <!-- Engine nacelle 2 (lower near wing) -->
-            <g class="dep-engine">
-              <path d="M141 104 L154 103.5 L154 114.5 L141 114 Z" fill="#ffffff"/>
-              <ellipse cx="154" cy="109" rx="3.2" ry="5.5" fill="#051e40" stroke="#ffffff" stroke-width="1.4"/>
-            </g>
-          </g>
+          <image href="assets/objectives/deport-plane.png" x="35" y="54" width="170" height="71" preserveAspectRatio="xMidYMid meet"/>
         </g>
 
         <!-- Foreground wisp cloud -->
