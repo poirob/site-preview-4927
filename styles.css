@@ -2493,17 +2493,19 @@ button {
    DEFAULT IDLE STATES FOR ALL 10 ANIMATED SVG EMBLEMS
    -------------------------------------------------------------------------- */
 /* 01 Deport */
-.dep-clouds-back,
-.dep-clouds-front,
-.dep-streaks,
 .dep-contrails {
   opacity: 0;
-  transition: opacity 0.35s ease;
+  transition: opacity 0.55s ease;
+}
+
+.dep-trail {
+  stroke-dasharray: 112;
+  stroke-dashoffset: 112;
 }
 
 .dep-plane {
   transform-origin: 120px 92px;
-  transition: transform 0.45s var(--ease-out-expo);
+  transition: transform 0.65s var(--ease-out-expo);
 }
 
 /* 02 Economy */
@@ -2689,47 +2691,13 @@ button {
    ACTIVE HOVER CHOREOGRAPHY (OBJECTIVE CARDS + DETAIL HERO EMBLEM)
    -------------------------------------------------------------------------- */
 
-/* === 01. REVERSE MASS IMMIGRATION — JETLINER FLYING === */
+/* === 01. REVERSE MASS IMMIGRATION — SUBTLE EXECUTIVE GLIDE === */
 .objective-card:hover .dep-plane,
 .objective-card:focus-visible .dep-plane,
 .obj-hero__emblem:hover .dep-plane,
 .obj-hero__emblem.is-animating .dep-plane {
-  animation: depPlaneFly 2.2s ease-in-out infinite;
+  animation: depPlaneFly 3.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
 }
-
-.objective-card:hover .dep-clouds-back,
-.objective-card:focus-visible .dep-clouds-back,
-.obj-hero__emblem:hover .dep-clouds-back,
-.obj-hero__emblem.is-animating .dep-clouds-back {
-  opacity: 1;
-  animation: depCloudsBack 2.4s linear infinite;
-}
-
-.objective-card:hover .dep-clouds-front,
-.objective-card:focus-visible .dep-clouds-front,
-.obj-hero__emblem:hover .dep-clouds-front,
-.obj-hero__emblem.is-animating .dep-clouds-front {
-  opacity: 1;
-  animation: depCloudsFront 1.5s linear infinite;
-}
-
-.objective-card:hover .dep-streaks,
-.objective-card:focus-visible .dep-streaks,
-.obj-hero__emblem:hover .dep-streaks,
-.obj-hero__emblem.is-animating .dep-streaks {
-  opacity: 1;
-}
-
-.objective-card:hover .dep-streak,
-.objective-card:focus-visible .dep-streak,
-.obj-hero__emblem:hover .dep-streak,
-.obj-hero__emblem.is-animating .dep-streak {
-  animation: depStreakFly 0.85s linear infinite;
-}
-
-.dep-streak.s2 { animation-delay: -0.22s !important; }
-.dep-streak.s3 { animation-delay: -0.45s !important; }
-.dep-streak.s4 { animation-delay: -0.68s !important; }
 
 .objective-card:hover .dep-contrails,
 .objective-card:focus-visible .dep-contrails,
@@ -2742,54 +2710,20 @@ button {
 .objective-card:focus-visible .dep-trail,
 .obj-hero__emblem:hover .dep-trail,
 .obj-hero__emblem.is-animating .dep-trail {
-  stroke-dasharray: 28 10 14 8;
-  animation: depContrailStream 0.7s linear infinite;
-}
-
-.objective-card:hover .dep-afterburner,
-.objective-card:focus-visible .dep-afterburner,
-.obj-hero__emblem:hover .dep-afterburner,
-.obj-hero__emblem.is-animating .dep-afterburner {
-  opacity: 1;
-  animation: depBurnerPulse 0.45s ease-in-out infinite alternate;
+  animation: depContrailBreath 3.8s ease-in-out infinite;
 }
 
 @keyframes depPlaneFly {
-  0%   { transform: translate(-4px, 4px) rotate(0deg); }
-  30%  { transform: translate(8px, -6px) rotate(-2.8deg); }
-  62%  { transform: translate(4px, -2px) rotate(1.4deg); }
-  100% { transform: translate(-4px, 4px) rotate(0deg); }
+  0%   { transform: translate(-2.5px, 2px) rotate(0.4deg); }
+  50%  { transform: translate(4.5px, -3px) rotate(-0.9deg); }
+  100% { transform: translate(-2.5px, 2px) rotate(0.4deg); }
 }
 
-@keyframes depCloudsBack {
-  0%   { transform: translate(65px, -18px); opacity: 0; }
-  15%  { opacity: 1; }
-  85%  { opacity: 1; }
-  100% { transform: translate(-180px, 48px); opacity: 0; }
-}
-
-@keyframes depCloudsFront {
-  0%   { transform: translate(85px, -22px); opacity: 0; }
-  15%  { opacity: 1; }
-  85%  { opacity: 1; }
-  100% { transform: translate(-220px, 58px); opacity: 0; }
-}
-
-@keyframes depStreakFly {
-  0%   { transform: translate(48px, -13px); opacity: 0; }
-  25%  { opacity: 0.9; }
-  75%  { opacity: 0.9; }
-  100% { transform: translate(-110px, 30px); opacity: 0; }
-}
-
-@keyframes depContrailStream {
-  from { stroke-dashoffset: 0; }
-  to   { stroke-dashoffset: -60; }
-}
-
-@keyframes depBurnerPulse {
-  from { opacity: 0.55; transform: scaleX(0.85); }
-  to   { opacity: 1; transform: scaleX(1.25); }
+@keyframes depContrailBreath {
+  0%   { stroke-dashoffset: 44; opacity: 0.45; }
+  45%  { stroke-dashoffset: 0; opacity: 1; }
+  85%  { stroke-dashoffset: 12; opacity: 0.72; }
+  100% { stroke-dashoffset: 44; opacity: 0.45; }
 }
 
 /* === 02. ECONOMY — BARS POPULATING + ARROW SWEEPING ACROSS THE TOP === */
@@ -3861,13 +3795,9 @@ button {
   .objective-card .objective-stage__corners span { border-color: rgba(207, 23, 33, 0.55); }
 
   /* 01 Deport */
-  .objective-card .dep-plane { animation: depPlaneFly 2.2s ease-in-out infinite; }
-  .objective-card .dep-clouds-back { opacity: 1; animation: depCloudsBack 2.4s linear infinite; }
-  .objective-card .dep-clouds-front { opacity: 1; animation: depCloudsFront 1.5s linear infinite; }
-  .objective-card .dep-streaks { opacity: 1; }
-  .objective-card .dep-streak { animation: depStreakFly 0.85s linear infinite; }
+  .objective-card .dep-plane { animation: depPlaneFly 3.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
   .objective-card .dep-contrails { opacity: 1; }
-  .objective-card .dep-trail { stroke-dasharray: 28 10 14 8; animation: depContrailStream 0.7s linear infinite; }
+  .objective-card .dep-trail { animation: depContrailBreath 3.8s ease-in-out infinite; }
 
   /* 02 Economy */
   .objective-card .econ-grid,

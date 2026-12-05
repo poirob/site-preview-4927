@@ -6,54 +6,28 @@
 
 window.OBJECTIVE_SVGS = {
   /* ------------------------------------------------------------------------
-     01. REVERSE MASS IMMIGRATION — Jetliner flying dynamically with contrails
-     & parallax cloud layers
+     01. REVERSE MASS IMMIGRATION — Subtle, weighty high-altitude glide with
+     whisper-soft continuous contrails (zero cartoon clouds or speed lines)
      ------------------------------------------------------------------------ */
   deport: `
     <svg class="obj-svg obj-svg--deport" viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aircraft in flight">
       <defs>
         <linearGradient id="deportTrail" x1="100%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72"/>
-          <stop offset="55%" stop-color="#ffffff" stop-opacity="0.28"/>
-          <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-        </linearGradient>
-        <linearGradient id="deportWind" x1="100%" y1="0%" x2="0%" y2="0%">
-          <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
-          <stop offset="50%" stop-color="#ffffff" stop-opacity="0.5"/>
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.42"/>
+          <stop offset="55%" stop-color="#ffffff" stop-opacity="0.14"/>
           <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
         </linearGradient>
         <clipPath id="deportFrame"><rect x="0" y="0" width="240" height="180"/></clipPath>
       </defs>
 
       <g clip-path="url(#deportFrame)">
-        <!-- Distant atmospheric cloud wisps (parallax layer 1) -->
-        <g class="dep-clouds-back">
-          <path d="M210 38 H248 C254 38 258 34 258 29 C258 24 253 21 247 21 C245 15 239 11 232 11 C224 11 218 16 216 23 C211 24 206 28 206 33 C206 36 208 38 210 38 Z" fill="rgba(255,255,255,0.14)"/>
-          <path d="M18 148 H74 C80 148 84 144 84 139 C84 134 79 131 73 131 C71 124 64 120 56 120 C47 120 40 126 39 133 C32 133 27 137 27 142 C27 145 22 148 18 148 Z" fill="rgba(255,255,255,0.12)"/>
-        </g>
-
-        <!-- High-altitude airflow speed streaks -->
-        <g class="dep-streaks" stroke="url(#deportWind)" stroke-width="1.6" stroke-linecap="round">
-          <line class="dep-streak s1" x1="185" y1="30" x2="232" y2="17"/>
-          <line class="dep-streak s2" x1="26" y1="74" x2="88" y2="57"/>
-          <line class="dep-streak s3" x1="150" y1="146" x2="218" y2="127"/>
-          <line class="dep-streak s4" x1="48" y1="126" x2="112" y2="108"/>
-        </g>
-
-        <!-- Jet contrails streaming behind engines -->
-        <g class="dep-contrails" fill="none" stroke-linecap="round">
-          <path class="dep-trail t1" d="M118 88 L12 124" stroke="url(#deportTrail)" stroke-width="2.8"/>
-          <path class="dep-trail t2" d="M148 106 L42 142" stroke="url(#deportTrail)" stroke-width="2.8"/>
-        </g>
-
-        <!-- Exact Official Restore Britain Jetliner Silhouette -->
+        <!-- Exact Official Restore Britain Jetliner Silhouette + Whisper Contrails -->
         <g class="dep-plane">
+          <g class="dep-contrails" fill="none" stroke-linecap="round">
+            <path class="dep-trail t1" d="M120 88 L22 121" stroke="url(#deportTrail)" stroke-width="1.6"/>
+            <path class="dep-trail t2" d="M148 106 L50 139" stroke="url(#deportTrail)" stroke-width="1.6"/>
+          </g>
           <image href="assets/objectives/deport-plane.png" x="35" y="54" width="170" height="71" preserveAspectRatio="xMidYMid meet"/>
-        </g>
-
-        <!-- Foreground wisp cloud -->
-        <g class="dep-clouds-front">
-          <path d="M156 164 H222 C228 164 232 160 232 155 C232 150 227 147 221 147 C219 140 212 136 204 136 C195 136 188 141 186 149 C179 149 174 153 174 158 C174 161 162 164 156 164 Z" fill="rgba(255,255,255,0.18)"/>
         </g>
       </g>
     </svg>
